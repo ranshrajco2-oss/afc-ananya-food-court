@@ -10,7 +10,7 @@ header{background:var(--wine);color:#fff4dc;padding:18px 5vw;position:sticky;top
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1200px;margin:auto}.brand{font-size:27px;font-weight:bold;letter-spacing:2px;color:#f2d18b}.brand small{display:block;font-size:11px;letter-spacing:3px;color:#fff0d0}
 nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff4dc;text-decoration:none;font:600 13px Arial}
 .hero{max-width:1200px;margin:auto;padding:58px 5vw 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
-.kicker{color:#a9782f;font:bold 12px Arial;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;color:var(--wine);margin:12px 0}.hero p{font-size:18px;color:#66534b}.hero-art{min-height:330px;border-radius:24px;background:linear-gradient(135deg,#4b171cdd,#7a2c25aa),url('https://images.unsplash.com/photo-154อาหาร') center/cover;display:flex;align-items:end;padding:25px;color:white;box-shadow:0 15px 35px #532a2530}
+.kicker{color:#a9782f;font:bold 12px Arial;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;color:var(--wine);margin:12px 0}.hero p{font-size:18px;color:#66534b}.hero-art{min-height:330px;border-radius:24px;background:linear-gradient(135deg,#4b171cdd,#7a2c25aa),url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c') center/cover;display:flex;align-items:end;padding:25px;color:white;box-shadow:0 15px 35px #532a2530}
 .btn{display:inline-block;border:0;border-radius:30px;background:var(--wine);color:white;padding:12px 20px;text-decoration:none;font:bold 14px Arial;cursor:pointer}.btn.gold{background:var(--gold);color:#321b16}.btn.outline{background:transparent;border:1px solid var(--wine);color:var(--wine)}
 section{max-width:1200px;margin:0 auto;padding:34px 5vw}.section-head{text-align:center;margin-bottom:24px}.section-head h2{font-size:34px;color:var(--wine);margin:4px}.section-head p{color:var(--muted);margin:0}
 .pills{display:flex;gap:9px;overflow:auto;padding:8px 0 18px}.pill{white-space:nowrap;border:1px solid #d8c6a8;background:#fffdf7;color:var(--wine);padding:9px 14px;border-radius:30px;cursor:pointer}.pill.active{background:var(--wine);color:white}
@@ -29,8 +29,8 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 <section id="reviews"><div class="section-head"><div class="kicker">YOUR WORDS MATTER</div><h2>Customer Reviews</h2><p>Apna experience Google par share karein.</p></div><div class="review"><h3 style="color:#70252b;margin-top:0">Enjoyed your visit?</h3><p>We’d love to hear your feedback. Please share an honest Google review.</p><a class="btn" id="reviewLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Write a Google Review</a><p class="note">Google review link ko Admin Settings mein aapke exact Google review URL se replace kiya ja sakta hai.</p></div></section>
 <section id="visit"><div class="section-head"><div class="kicker">COME SAY HELLO</div><h2>Visit AFC</h2></div><div class="contact"><h3 style="color:#70252b">AFC – Ananya Food Court</h3><p>Shiv Nagar More, Harnichak Road, Near CPS School, Anisabad, Patna, Bihar – 800002.</p><p><b>Contact numbers:</b><br><span id="phoneText"><a href="tel:9508519573">9508519573</a><br><a href="tel:9334063227">9334063227</a><br><a href="tel:9229701866">9229701866</a></span></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Open Google Maps</a></div></section>
 <section id="admin"><div class="section-head"><div class="kicker">OWNER AREA</div><h2>Admin Panel</h2><p>Menu, prices, coupons aur contact details manage karein</p></div><div class="admin">
-<div class="note"><b>Preview mode:</b> Changes abhi isi browser/device mein save honge. Public live website ke liye secure server-side login aur database chahiye.</div>
-<label>Demo admin password</label><input id="adminPass" type="password" placeholder="Demo password: afcadmin"><button class="btn" onclick="login()">Login</button>
+<div class="note"><b>Secure owner login:</b> Supabase account ke email aur password se sign in karein. Changes online database mein save honge.</div>
+<label>Admin email</label><input id="adminEmail" type="email" placeholder="Your Supabase login email"><label>Admin password</label><input id="adminPass" type="password" placeholder="Supabase account password"><button class="btn" onclick="login()">Login</button> <button class="btn outline" onclick="logout()">Logout</button><p id="authStatus" class="note">Login karke online menu manage karein.</p>
 <div id="adminArea" class="hidden">
 <h3>Restaurant contact & Google review</h3>
 <label>Phone 1</label><input id="phone1"><label>Phone 2</label><input id="phone2"><label>Phone 3</label><input id="phone3">
@@ -40,7 +40,11 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 <hr><h3>Create coupon / offer</h3><label>Coupon code</label><input id="couponCode"><label>Offer description</label><input id="couponText"><label>Valid until</label><input id="couponExpiry" type="date"><label>Minimum bill (₹), optional</label><input id="couponMin" type="number" min="0"><button class="btn" onclick="addCoupon()">Add coupon</button><h3>Manage coupons</h3><div id="adminLists"></div>
 </div></div></section>
 <footer><b style="color:#f2d18b">AFC – ANANYA FOOD COURT</b><br>Food • Taste • Happiness<br><small>Patna, Bihar</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://gaawexodivpiziyzzrtd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_d33aC5LzaRaxEVIUqAdKZA_w32PYn1a";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const original = [
 ["Veg Soup",[["Veg Kali Mirch Soup",110],["Veg Manchow Soup",130],["Veg Hot N Sour Soup",130],["Veg Lemon Coriander Soup",140],["Cream of Tomato",140],["Veg Sweet Corn",150]]],
 ["Non-Veg Soup",[["Chicken Kali Mirch Soup",130],["Chicken Manchow Soup",150],["Chicken Sweet Corn",150],["Chicken Hot N Sour Soup",150],["Chicken Lemon Coriander Soup",160]]],
@@ -61,31 +65,94 @@ const original = [
 ["Mocktails",[["Virgin Mojito",150],["Blue Lagoon",150],["Blue Lemonade",160],["Watermelon Lemonade",170],["Green Apple Majito",200]]],
 ["Desserts",[["Hot Gulab Jamun",40],["Vanilla Ice Cream",55],["Butterscotch Ice Cream",60],["Chocolate Ice Cream",70],["Strawberry Ice Cream",60],["Black Currant Ice Cream",75]]]
 ];
-let menu=JSON.parse(localStorage.getItem('afc_menu')||'null')||original;
-let coupons=JSON.parse(localStorage.getItem('afc_coupons')||'[]');
-let settings=JSON.parse(localStorage.getItem('afc_settings')||'{}');
+let menu=original;
+let coupons=[];
+let settings={};
+let adminRows=[];
 let active='All';
+let currentUser=null;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function groupRows(rows){
+ const groups=[]; rows.filter(x=>x.is_available!==false).forEach(r=>{let g=groups.find(x=>x[0]===r.category);if(!g){g=[r.category,[]];groups.push(g)}g[1].push([r.name,Number(r.price)]);});return groups.length?groups:original;
+}
+function settingValue(v){return v&&typeof v==='object'&&'value' in v?v.value:v;}
+async function loadPublic(){
+ const [m,c,st]=await Promise.all([
+  sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').eq('is_available',true).order('sort_order'),
+  sb.from('coupons').select('id,code,description,discount_type,discount_value,min_bill,valid_until,active').eq('active',true),
+  sb.from('site_settings').select('key,value')
+ ]);
+ if(!m.error&&m.data?.length)menu=groupRows(m.data);
+ if(!c.error)coupons=(c.data||[]).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
+ if(!st.error){settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
+ render();
+}
 function render(){
  const cats=['All',...menu.map(x=>x[0])];
  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="pill ${c===active?'active':''}" onclick="active=${JSON.stringify(c)};render()">${esc(c)}</button>`).join('');
  document.getElementById('menuGrid').innerHTML=menu.filter(x=>active==='All'||x[0]===active).map(([cat,items])=>`<div class="category"><h3>${esc(cat)}</h3>${items.map(([n,p])=>`<div class="item"><span>${esc(n)}</span><span class="price">₹${p}</span></div>`).join('')}</div>`).join('');
  const today=new Date().toISOString().slice(0,10), valid=coupons.filter(c=>!c.expiry||c.expiry>=today);
- document.getElementById('offersList').innerHTML=valid.length?valid.map(c=>`<p><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.expiry?' · Valid until '+esc(c.expiry):''}${c.min?' · Min bill ₹'+c.min:''}</p>`).join(''):'<p>Offers coming soon.</p>';
+ document.getElementById('offersList').innerHTML=valid.length?valid.map(c=>`<p><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.minBill?' · Minimum bill ₹'+c.minBill:''}${c.expiry?' · Valid until '+esc(c.expiry):''}</p>`).join(''):'<p>Offers coming soon.</p>';
  const nums=[settings.phone1||'9508519573',settings.phone2||'9334063227',settings.phone3||'9229701866'];
  const phone=document.getElementById('phoneText');if(phone)phone.innerHTML=nums.map(n=>`<a href="tel:${esc(n)}">${esc(n)}</a>`).join('<br>');
- if(settings.review)document.getElementById('reviewLink').href=settings.review;
- document.getElementById('catInput').innerHTML=menu.map(x=>`<option>${esc(x[0])}</option>`).join('');
+ if(settings.review_url)document.getElementById('reviewLink').href=settings.review_url;
+ const cat=document.getElementById('catInput');if(cat)cat.innerHTML=[...new Set([...original.map(x=>x[0]),...menu.map(x=>x[0])])].map(c=>`<option>${esc(c)}</option>`).join('');
  renderAdmin();
 }
-function login(){if(document.getElementById('adminPass').value==='afcadmin'){document.getElementById('adminArea').classList.remove('hidden');document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review||'';}else alert('Incorrect demo password');}
-function saveSettings(){settings={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review:document.getElementById('reviewInput').value.trim()};localStorage.setItem('afc_settings',JSON.stringify(settings));render();alert('Details saved in this browser.');}
+async function login(){
+ const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPass').value;
+ if(!email||!password){alert('Email aur password bharein.');return;}
+ const status=document.getElementById('authStatus');status.textContent='Signing in...';
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){status.textContent='Login nahi hua: '+error.message;return;}
+ currentUser=data.user;document.getElementById('adminArea').classList.remove('hidden');status.textContent='Login successful. Online database se data load ho raha hai...';
+ await loadAdminData();
+}
+async function logout(){await sb.auth.signOut();currentUser=null;document.getElementById('adminArea').classList.add('hidden');document.getElementById('authStatus').textContent='You are logged out.';}
+async function loadAdminData(){
+ const {data,error}=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');
+ if(error){alert('Menu load error: '+error.message);return;}
+ adminRows=data||[];
+ if(!adminRows.length){
+  const seed=[];let order=0;original.forEach(([category,items])=>items.forEach(([name,price])=>seed.push({category,name,description:'',price,is_available:true,sort_order:order++})));
+  const ins=await sb.from('menu_items').insert(seed);
+  if(ins.error){alert('Initial menu upload nahi hua: '+ins.error.message+' — database permissions check karni hongi.');return;}
+  const again=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');adminRows=again.data||[];
+ }
+ const [c,st]=await Promise.all([sb.from('coupons').select('id,code,description,discount_type,discount_value,min_bill,valid_until,active').order('created_at',{ascending:false}),sb.from('site_settings').select('key,value')]);
+ if(c.error)alert('Coupons load error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.is_active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
+ if(st.error)alert('Settings load error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
+ document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review_url||'';
+ menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu aur offers ab online database se sync honge.';render();
+}
+async function saveSettings(){
+ const vals={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review_url:document.getElementById('reviewInput').value.trim()};
+ for(const [key,value] of Object.entries(vals)){const {error}=await sb.from('site_settings').upsert({key,value},{onConflict:'key'});if(error){alert('Settings save error: '+error.message);return;}}
+ settings={...settings,...vals};render();alert('Details online database mein save ho gaye.');
+}
 function clearItemForm(){document.getElementById('nameInput').value='';document.getElementById('priceInput').value='';document.getElementById('editIndex').value='';}
-function saveItem(){let c=document.getElementById('catInput').value,n=document.getElementById('nameInput').value.trim(),p=Number(document.getElementById('priceInput').value),idx=document.getElementById('editIndex').value;if(!n||!p){alert('Item name aur valid price enter karein.');return}let group=menu.find(x=>x[0]===c);if(idx!==''){let [oldCat,oldIdx]=idx.split(':');let oldGroup=menu.find(x=>x[0]===oldCat);if(oldGroup)oldGroup[1].splice(Number(oldIdx),1);group=menu.find(x=>x[0]===c);}group[1].push([n,p]);localStorage.setItem('afc_menu',JSON.stringify(menu));clearItemForm();render();alert('Menu item saved.');}
-function editItem(ci,ii){let g=menu[ci];document.getElementById('catInput').value=g[0];document.getElementById('nameInput').value=g[1][ii][0];document.getElementById('priceInput').value=g[1][ii][1];document.getElementById('editIndex').value=g[0]+':'+ii;document.getElementById('nameInput').scrollIntoView({behavior:'smooth',block:'center'});}
-function deleteItem(ci,ii){if(!confirm('Is item ko delete karein?'))return;menu[ci][1].splice(ii,1);localStorage.setItem('afc_menu',JSON.stringify(menu));render();}
-function addCoupon(){let code=document.getElementById('couponCode').value.trim(),detail=document.getElementById('couponText').value.trim(),expiry=document.getElementById('couponExpiry').value,min=Number(document.getElementById('couponMin').value)||0;if(!code||!detail){alert('Coupon code aur offer details bharein.');return}coupons.push({code,detail,expiry,min});localStorage.setItem('afc_coupons',JSON.stringify(coupons));document.getElementById('couponCode').value='';document.getElementById('couponText').value='';document.getElementById('couponExpiry').value='';document.getElementById('couponMin').value='';render();}
-function deleteCoupon(i){if(!confirm('Coupon delete karein?'))return;coupons.splice(i,1);localStorage.setItem('afc_coupons',JSON.stringify(coupons));render();}
-function renderAdmin(){let ml=document.getElementById('menuAdminList');if(ml)ml.innerHTML=menu.map((g,ci)=>`<div class="category"><b>${esc(g[0])}</b>${g[1].map((it,ii)=>`<div class="item"><span>${esc(it[0])} — ₹${it[1]}</span><span><button onclick="editItem(${ci},${ii})">Edit</button> <button onclick="deleteItem(${ci},${ii})">Delete</button></span></div>`).join('')}</div>`).join('');let el=document.getElementById('adminLists');if(el)el.innerHTML=coupons.length?coupons.map((c,i)=>`<div class="item"><span><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.expiry?' · Until '+esc(c.expiry):''}</span><button onclick="deleteCoupon(${i})">Delete</button></div>`).join(''):'<p>No coupons added yet.</p>';}
-render();
+async function saveItem(){
+ if(!currentUser){alert('Pehle admin login karein.');return;}
+ const category=document.getElementById('catInput').value,name=document.getElementById('nameInput').value.trim(),price=Number(document.getElementById('priceInput').value),id=document.getElementById('editIndex').value;
+ if(!name||!price){alert('Item name aur valid price enter karein.');return;}
+ let q=id?sb.from('menu_items').update({category,name,price,is_available:true}).eq('id',id):sb.from('menu_items').insert({category,name,price,is_available:true,sort_order:adminRows.length});
+ const {error}=await q;if(error){alert('Menu save error: '+error.message);return;}clearItemForm();await loadAdminData();alert('Menu online save ho gaya.');
+}
+function editItem(id){const r=adminRows.find(x=>x.id===id);if(!r)return;document.getElementById('catInput').value=r.category;document.getElementById('nameInput').value=r.name;document.getElementById('priceInput').value=r.price;document.getElementById('editIndex').value=id;document.getElementById('nameInput').scrollIntoView({behavior:'smooth',block:'center'});}
+async function deleteItem(id){if(!confirm('Is item ko delete karein?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error){alert('Delete error: '+error.message);return;}await loadAdminData();}
+async function addCoupon(){
+ const code=document.getElementById('couponCode').value.trim(),detail=document.getElementById('couponText').value.trim(),expiry=document.getElementById('couponExpiry').value,min=Number(document.getElementById('couponMin').value)||0;
+ if(!code||!detail){alert('Coupon code aur offer details bharein.');return;}
+ const description=min?detail+' (Minimum bill ₹'+min+')':detail;
+ const {error}=await sb.from('coupons').insert({code,description:detail,discount_type:'offer',discount_value:0,min_bill:min,valid_until:expiry||null,active:true});
+ if(error){alert('Coupon save error: '+error.message);return;}
+ ['couponCode','couponText','couponExpiry','couponMin'].forEach(id=>document.getElementById(id).value='');await loadAdminData();alert('Coupon online save ho gaya.');
+}
+async function deleteCoupon(id){if(!confirm('Coupon delete karein?'))return;const {error}=await sb.from('coupons').delete().eq('id',id);if(error){alert('Coupon delete error: '+error.message);return;}await loadAdminData();}
+function renderAdmin(){
+ let ml=document.getElementById('menuAdminList');if(ml)ml.innerHTML=adminRows.map(r=>`<div class="item"><span>${esc(r.category)} — ${esc(r.name)} — ₹${r.price}${r.is_available?'':' (Hidden)'}</span><span><button onclick="editItem('${r.id}')">Edit</button> <button onclick="deleteItem('${r.id}')">Delete</button></span></div>`).join('');
+ let el=document.getElementById('adminLists');if(el)el.innerHTML=coupons.length?coupons.map(c=>`<div class="item"><span><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.minBill?' · Minimum bill ₹'+c.minBill:''}${c.expiry?' · Until '+esc(c.expiry):''}</span><button onclick="deleteCoupon('${c.id}')">Delete</button></div>`).join(''):'<p>No coupons added yet.</p>';
+}
+loadPublic();
+
 </script></body></html>

@@ -31,6 +31,14 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 <section id="admin"><div class="section-head"><div class="kicker">OWNER AREA</div><h2>Admin Panel</h2><p>Menu, prices, coupons aur contact details manage karein</p></div><div class="admin">
 <div class="note"><b>Secure owner login:</b> Supabase account ke email aur password se sign in karein. Changes online database mein save honge.</div>
 <label>Admin email</label><input id="adminEmail" type="email" placeholder="Your Supabase login email"><label>Admin password</label><input id="adminPass" type="password" placeholder="Supabase account password"><button class="btn" onclick="login()">Login</button> <button class="btn outline" onclick="logout()">Logout</button><p id="authStatus" class="note">Login karke online menu manage karein.</p>
+<button class="btn outline" type="button" onclick="sendPasswordReset()">Forgot password?</button>
+<div id="resetPasswordBox" class="hidden" style="margin-top:16px;padding:16px;background:#fff8ea;border:1px solid #eadcc4;border-radius:10px">
+  <h3>Set a new password</h3>
+  <label>New password</label><input id="newAdminPass" type="password" autocomplete="new-password" placeholder="Enter new password">
+  <label>Confirm new password</label><input id="confirmAdminPass" type="password" autocomplete="new-password" placeholder="Enter password again">
+  <button class="btn" type="button" onclick="saveNewPassword()">Update password</button>
+  <p id="resetStatus" class="note">Email link se yahan aane ke baad naya password set karein.</p>
+</div>
 <div id="adminArea" class="hidden">
 <h3>Restaurant contact & Google review</h3>
 <label>Phone 1</label><input id="phone1"><label>Phone 2</label><input id="phone2"><label>Phone 3</label><input id="phone3">
@@ -99,6 +107,38 @@ function render(){
  const cat=document.getElementById('catInput');if(cat)cat.innerHTML=[...new Set([...original.map(x=>x[0]),...menu.map(x=>x[0])])].map(c=>`<option>${esc(c)}</option>`).join('');
  renderAdmin();
 }
+async function sendPasswordReset(){
+  const email=document.getElementById('adminEmail').value.trim();
+  if(!email){alert('Pehle Admin email box mein apna Supabase email bharein.');return;}
+  const status=document.getElementById('authStatus');
+  status.textContent='Password reset email bhej rahe hain...';
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});
+  if(error){status.textContent='Reset email nahi bheja gaya: '+error.message;return;}
+  status.textContent='Reset email bhej diya gaya. Gmail mein sabse naya email kholkar Reset Password link par click karein.';
+}
+async function saveNewPassword(){
+  const password=document.getElementById('newAdminPass').value;
+  const confirmPassword=document.getElementById('confirmAdminPass').value;
+  const status=document.getElementById('resetStatus');
+  if(!password||password.length<6){status.textContent='Password kam se kam 6 characters ka hona chahiye.';return;}
+  if(password!==confirmPassword){status.textContent='Dono passwords match nahi kar rahe.';return;}
+  status.textContent='Password update ho raha hai...';
+  const {data,error}=await sb.auth.updateUser({password});
+  if(error){status.textContent='Password update nahi hua: '+error.message;return;}
+  status.textContent='Password successfully update ho gaya. Ab naye password se Admin Login karein.';
+  document.getElementById('adminPass').value='';
+  document.getElementById('newAdminPass').value='';
+  document.getElementById('confirmAdminPass').value='';
+  document.getElementById('resetPasswordBox').classList.add('hidden');
+}
+sb.auth.onAuthStateChange((event, session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+    const box=document.getElementById('resetPasswordBox');
+    if(box){box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth',block:'center'});}
+    const status=document.getElementById('resetStatus');
+    if(status)status.textContent='Reset link verify ho gaya. Ab naya password set karein.';
+  }
+});
 async function login(){
  const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPass').value;
  if(!email||!password){alert('Email aur password bharein.');return;}
@@ -120,7 +160,7 @@ async function loadAdminData(){
   const again=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');adminRows=again.data||[];
  }
  const [c,st]=await Promise.all([sb.from('coupons').select('id,code,description,discount_type,discount_value,min_bill,valid_until,active').order('created_at',{ascending:false}),sb.from('site_settings').select('key,value')]);
- if(c.error)alert('Coupons load error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.is_active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
+ if(c.error)alert('Coupons load error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
  if(st.error)alert('Settings load error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
  document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review_url||'';
  menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu aur offers ab online database se sync honge.';render();

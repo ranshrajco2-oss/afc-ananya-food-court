@@ -180,11 +180,13 @@ async function saveItem(){
 }
 function editItem(id){const r=adminRows.find(x=>x.id===id);if(!r)return;document.getElementById('catInput').value=r.category;document.getElementById('nameInput').value=r.name;document.getElementById('priceInput').value=r.price;document.getElementById('editIndex').value=id;document.getElementById('nameInput').scrollIntoView({behavior:'smooth',block:'center'});}
 async function deleteItem(id){if(!confirm('Is item ko delete karein?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error){alert('Delete error: '+error.message);return;}await loadAdminData();}
+
+/* FIXED COUPON SAVE: title field is now included */
 async function addCoupon(){
  const code=document.getElementById('couponCode').value.trim(),detail=document.getElementById('couponText').value.trim(),expiry=document.getElementById('couponExpiry').value,min=Number(document.getElementById('couponMin').value)||0;
  if(!code||!detail){alert('Coupon code aur offer details bharein.');return;}
  const description=min?detail+' (Minimum bill ₹'+min+')':detail;
- const {error}=await sb.from('coupons').insert({code,description:detail,discount_type:'offer',discount_value:0,min_bill:min,valid_until:expiry||null,active:true});
+ const {error}=await sb.from('coupons').insert({code,title:detail,description:detail,discount_type:'offer',discount_value:0,min_bill:min,valid_until:expiry||null,active:true});
  if(error){alert('Coupon save error: '+error.message);return;}
  ['couponCode','couponText','couponExpiry','couponMin'].forEach(id=>document.getElementById(id).value='');await loadAdminData();alert('Coupon online save ho gaya.');
 }

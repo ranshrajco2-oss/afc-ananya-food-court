@@ -42,16 +42,16 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 </head>
 <body>
 <header><div class="top"><div class="brand">AFC <small>ANANYA FOOD COURT</small></div><nav><a href="#menu">MENU</a><a href="#offers">OFFERS</a><a href="#reviews">REVIEWS</a><a href="#visit">CONTACT</a><a href="#admin">ADMIN</a></nav></div></header>
-<div class="hero"><div><div class="kicker">WELCOME TO AFC • PATNA</div><h1>Good Food.<br>Great Moments.</h1><p>Swad, quality aur apno ke saath yaadgaar pal — aaiye AFC mein.</p><a class="btn" href="#menu">Explore Menu</a> <a class="btn outline" href="#visit">Visit Us</a></div><div class="hero-art"><div><div class="kicker" style="color:#f2d18b">ANANYA FOOD COURT</div><h2 style="margin:5px 0">A taste worth sharing</h2><div>Indian • Chinese • Tandoor • Beverages</div></div></div></div>
+<div class="hero"><div><div class="kicker">WELCOME TO AFC • PATNA</div><h1>Good Food.<br>Great Moments.</h1><p>Great taste, quality food, and memorable moments with your loved ones — visit AFC.</p><a class="btn" href="#menu">Explore Menu</a> <a class="btn outline" href="#visit">Visit Us</a></div><div class="hero-art"><div><div class="kicker" style="color:#f2d18b">ANANYA FOOD COURT</div><h2 style="margin:5px 0">A taste worth sharing</h2><div>Indian • Chinese • Tandoor • Beverages</div></div></div></div>
 <section id="menu"><div class="section-head"><div class="kicker">FRESHLY PREPARED</div><h2>Our Menu</h2><p>Restaurant menu and listed prices (₹)</p></div><div class="pills" id="filters"></div><div class="menu-grid" id="menuGrid"></div></section>
 
 <section id="cart">
- <div class="section-head"><div class="kicker">YOUR ORDER</div><h2>Shopping Cart & Checkout</h2><p>Items add karein, details bharein aur order place karein.</p></div>
+ <div class="section-head"><div class="kicker">YOUR ORDER</div><h2>Shopping Cart & Checkout</h2><p>Add items, enter your details, and place your order.</p></div>
  <div class="cart-panel">
   <h3 style="color:#70252b;margin-top:0">Your Cart</h3>
-  <div id="cartItems"><p>Abhi cart khaali hai. Menu se dishes add karein.</p></div>
+  <div id="cartItems"><p>Your cart is empty. Add dishes from the menu.</p></div>
   <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
-  <div class="cart-actions"><button class="btn outline" type="button" onclick="clearCart()">Clear cart</button></div>
+  <div class="cart-actions"><button class="btn outline" type="button" onclick="clearCart()">Clear Cart</button></div>
  </div>
  <div class="cart-panel">
   <h3 style="color:#70252b;margin-top:0">Customer Details</h3>
@@ -64,11 +64,11 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
   <div id="deliveryAddressWrap"><label>Delivery address *</label><textarea id="deliveryAddress" rows="3" placeholder="House/Flat, Road, Area, Landmark, Patna"></textarea></div>
   <label>Payment method *</label>
   <select id="paymentMethod" onchange="updateCheckoutFields()"><option value="cod">Cash on Delivery</option><option value="upi">UPI / QR payment (prepaid)</option></select>
-  <div class="note" id="paymentHelp">Delivery order ke liye COD available hai. UPI payment ka status admin verify karega.</div>
+  <div class="note" id="paymentHelp">Cash on Delivery is available for delivery orders. The admin will verify UPI payments.</div>
 
   <div id="upiQrPanel" class="upi-qr-panel hidden">
    <h3 style="color:#70252b;margin:0 0 6px">Pay by UPI – Scan either QR</h3>
-   <p class="note">Dono QR same AFC bank account mein linked hain. Customer kisi bhi ek QR ko scan karke payment kar sakta hai. Payment karne ke baad UTR / transaction reference neeche bharein.</p>
+   <p class="note">Both QR codes are linked to the same AFC bank account. Scan either QR code to pay. After payment, enter the UTR / transaction reference below.</p>
    <div class="upi-qr-grid">
     <div class="upi-qr-card">
      <h4>Paytm UPI</h4>
@@ -81,38 +81,38 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
      <p><b>UPI ID:</b> ppr.06110.24092024.00843583@cnrb</p>
     </div>
    </div>
-   <p class="note">Payment complete hone ke baad hi order place karein. Online payment admin verification ke baad Paid mark hoga.</p>
+   <p class="note">Place your order only after completing the payment. Online payments will be marked as Paid after admin verification.</p>
   </div>
-  <label>UPI UTR / payment reference (agar online pay kiya ho)</label>
-  <input id="paymentReference" placeholder="Payment ke baad UTR/reference number">
+  <label>UPI UTR / payment reference (for online payments)</label>
+  <input id="paymentReference" placeholder="Enter UTR/reference number after payment">
   <label>Special instructions (optional)</label>
   <textarea id="customerNote" rows="2" placeholder="Any note for the restaurant"></textarea>
-  <div class="note">Order place karne ke baad AFC team order details verify karegi. Online payment tabhi paid maana jayega jab admin verify karega.</div>
+  <div class="note">After you place the order, the AFC team will verify the order details. Online payments will be marked as Paid only after admin verification.</div>
   <div class="cart-actions"><button class="btn" type="button" onclick="placeOrder()">Place Order</button></div>
   <p id="checkoutStatus" class="note" aria-live="polite"></p>
  </div>
 </section>
 <section id="offers"><div class="offer"><div class="kicker" style="color:#f2d18b">A LITTLE EXTRA HAPPINESS</div><h2>Special Offers & Coupons</h2><p>Current offers will be announced here. Visit AFC to redeem in person.</p><div id="offersList"></div></div></section>
-<section id="reviews"><div class="section-head"><div class="kicker">YOUR WORDS MATTER</div><h2>Customer Reviews</h2><p>Apna experience Google par share karein.</p></div><div class="review"><h3 style="color:#70252b;margin-top:0">Enjoyed your visit?</h3><p>We’d love to hear your feedback. Please share an honest Google review.</p><a class="btn" id="reviewLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Write a Google Review</a><p class="note">Google review link ko Admin Settings mein aapke exact Google review URL se replace kiya ja sakta hai.</p></div></section>
+<section id="reviews"><div class="section-head"><div class="kicker">YOUR WORDS MATTER</div><h2>Customer Reviews</h2><p>Share your experience on Google.</p></div><div class="review"><h3 style="color:#70252b;margin-top:0">Enjoyed your visit?</h3><p>We’d love to hear your feedback. Please share an honest Google review.</p><a class="btn" id="reviewLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Write a Google Review</a><p class="note">You can update the Google review URL in Admin Settings.</p></div></section>
 <section id="visit"><div class="section-head"><div class="kicker">COME SAY HELLO</div><h2>Visit AFC</h2></div><div class="contact"><h3 style="color:#70252b">AFC – Ananya Food Court</h3><p>Shiv Nagar More, Harnichak Road, Near CPS School, Anisabad, Patna, Bihar – 800002.</p><p><b>Contact numbers:</b><br><span id="phoneText"><a href="tel:9508519573">9508519573</a><br><a href="tel:9334063227">9334063227</a><br><a href="tel:9229701866">9229701866</a></span></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Open Google Maps</a></div></section>
-<section id="admin"><div class="section-head"><div class="kicker">OWNER AREA</div><h2>Admin Panel</h2><p>Menu, prices, coupons aur contact details manage karein</p></div><div class="admin">
-<div class="note"><b>Secure owner login:</b> Supabase account ke email aur password se sign in karein. Changes online database mein save honge.</div>
-<label>Admin email</label><input id="adminEmail" type="email" placeholder="Your Supabase login email"><label>Admin password</label><input id="adminPass" type="password" placeholder="Supabase account password"><button class="btn" onclick="login()">Login</button> <button class="btn outline" onclick="logout()">Logout</button><p id="authStatus" class="note">Login karke online menu manage karein.</p>
-<button class="btn outline" type="button" onclick="sendPasswordReset()">Forgot password?</button>
+<section id="admin"><div class="section-head"><div class="kicker">OWNER AREA</div><h2>Admin Panel</h2><p>Manage menu items, prices, coupons, and contact details.</p></div><div class="admin">
+<div class="note"><b>Secure owner login:</b> Sign in using your Supabase account email and password. Changes will be saved to the online database.</div>
+<label>Admin email</label><input id="adminEmail" type="email" placeholder="Your Supabase login email"><label>Admin password</label><input id="adminPass" type="password" placeholder="Supabase account password"><button class="btn" onclick="login()">Login</button> <button class="btn outline" onclick="logout()">Logout</button><p id="authStatus" class="note">Log in to manage the online menu.</p>
+<button class="btn outline" type="button" onclick="sendPasswordReset()">Forgot Password?</button>
 <div id="resetPasswordBox" class="hidden" style="margin-top:16px;padding:16px;background:#fff8ea;border:1px solid #eadcc4;border-radius:10px">
   <h3>Set a new password</h3>
   <label>New password</label><input id="newAdminPass" type="password" autocomplete="new-password" placeholder="Enter new password">
   <label>Confirm new password</label><input id="confirmAdminPass" type="password" autocomplete="new-password" placeholder="Enter password again">
   <button class="btn" type="button" onclick="saveNewPassword()">Update password</button>
-  <p id="resetStatus" class="note">Email link se yahan aane ke baad naya password set karein.</p>
+  <p id="resetStatus" class="note">After opening the email link, set your new password here.</p>
 </div>
 <div id="adminArea" class="hidden">
 <h3>Restaurant contact & Google review</h3>
 <label>Phone 1</label><input id="phone1"><label>Phone 2</label><input id="phone2"><label>Phone 3</label><input id="phone3">
-<label>Google review link</label><input id="reviewInput" placeholder="Paste Google review URL"><button class="btn" onclick="saveSettings()">Save details</button>
+<label>Google review link</label><input id="reviewInput" placeholder="Paste Google review URL"><button class="btn" onclick="saveSettings()">Save Details</button>
 <hr><h3>GST Settings</h3>
-<label style="display:flex;align-items:center;gap:10px"><input id="codGstEnabled" type="checkbox" checked style="width:auto"> COD orders par GST calculate karein (ON/OFF)</label>
-<p class="note">Online orders ke liye GST automatic rahega. COD ka OFF option sirf tab use karein jab applicable GST rules ke mutabik tax charge na karna ho.</p>
+<label style="display:flex;align-items:center;gap:10px"><input id="codGstEnabled" type="checkbox" checked style="width:auto"> Calculate GST on COD orders (ON/OFF)</label>
+<p class="note">GST settings for online orders will remain automatic. Turn this OFF for COD only when applicable GST rules confirm that tax is not chargeable.</p>
 <hr><h3>Add / edit menu item</h3><label>Category</label><select id="catInput"></select><label>Item name</label><input id="nameInput"><label>Price (₹)</label><input id="priceInput" type="number" min="1"><input id="editIndex" type="hidden"><button class="btn" onclick="saveItem()">Save menu item</button> <button class="btn outline" onclick="clearItemForm()">Clear</button>
 <h3>Manage menu items</h3><div id="menuAdminList"></div>
 <hr><h3>Create coupon / offer</h3><label>Coupon code</label><input id="couponCode"><label>Offer description</label><input id="couponText"><label>Valid until</label><input id="couponExpiry" type="date"><label>Minimum bill (₹), optional</label><input id="couponMin" type="number" min="0"><button class="btn" onclick="addCoupon()">Add coupon</button><h3>Manage coupons</h3><div id="adminLists"></div>
@@ -185,23 +185,23 @@ function renderMenu(){
 }
 async function sendPasswordReset(){
   const email=document.getElementById('adminEmail').value.trim();
-  if(!email){alert('Pehle Admin email box mein apna Supabase email bharein.');return;}
+  if(!email){alert('Enter your Supabase email in the Admin email field first.');return;}
   const status=document.getElementById('authStatus');
-  status.textContent='Password reset email bhej rahe hain...';
+  status.textContent='Sending password reset email...';
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});
-  if(error){status.textContent='Reset email nahi bheja gaya: '+error.message;return;}
-  status.textContent='Reset email bhej diya gaya. Gmail mein sabse naya email kholkar Reset Password link par click karein.';
+  if(error){status.textContent='Password reset email could not be sent: '+error.message;return;}
+  status.textContent='Password reset email sent. Open the latest email in your inbox and click the Reset Password link.';
 }
 async function saveNewPassword(){
   const password=document.getElementById('newAdminPass').value;
   const confirmPassword=document.getElementById('confirmAdminPass').value;
   const status=document.getElementById('resetStatus');
-  if(!password||password.length<6){status.textContent='Password kam se kam 6 characters ka hona chahiye.';return;}
-  if(password!==confirmPassword){status.textContent='Dono passwords match nahi kar rahe.';return;}
-  status.textContent='Password update ho raha hai...';
+  if(!password||password.length<6){status.textContent='Password must be at least 6 characters long.';return;}
+  if(password!==confirmPassword){status.textContent='The passwords do not match.';return;}
+  status.textContent='Updating password...';
   const {data,error}=await sb.auth.updateUser({password});
-  if(error){status.textContent='Password update nahi hua: '+error.message;return;}
-  status.textContent='Password successfully update ho gaya. Ab naye password se Admin Login karein.';
+  if(error){status.textContent='Password could not be updated: '+error.message;return;}
+  status.textContent='Password updated successfully. Sign in to Admin using your new password.';
   document.getElementById('adminPass').value='';
   document.getElementById('newAdminPass').value='';
   document.getElementById('confirmAdminPass').value='';
@@ -212,62 +212,62 @@ sb.auth.onAuthStateChange((event, session)=>{
     const box=document.getElementById('resetPasswordBox');
     if(box){box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth',block:'center'});}
     const status=document.getElementById('resetStatus');
-    if(status)status.textContent='Reset link verify ho gaya. Ab naya password set karein.';
+    if(status)status.textContent='Reset link verified. Set your new password now.';
   }
 });
 async function login(){
  const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPass').value;
- if(!email||!password){alert('Email aur password bharein.');return;}
+ if(!email||!password){alert('Enter your email and password.');return;}
  const status=document.getElementById('authStatus');status.textContent='Signing in...';
  const {data,error}=await sb.auth.signInWithPassword({email,password});
- if(error){status.textContent='Login nahi hua: '+error.message;return;}
- currentUser=data.user;document.getElementById('adminArea').classList.remove('hidden');status.textContent='Login successful. Online database se data load ho raha hai...';
+ if(error){status.textContent='Login failed: '+error.message;return;}
+ currentUser=data.user;document.getElementById('adminArea').classList.remove('hidden');status.textContent='Login successful. Loading data from the online database...';
  await loadAdminData();
 }
 async function logout(){await sb.auth.signOut();currentUser=null;document.getElementById('adminArea').classList.add('hidden');document.getElementById('authStatus').textContent='You are logged out.';}
 async function loadAdminData(){
  const {data,error}=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');
- if(error){alert('Menu load error: '+error.message);return;}
+ if(error){alert('Menu loading error: '+error.message);return;}
  adminRows=data||[];
  if(!adminRows.length){
   const seed=[];let order=0;original.forEach(([category,items])=>items.forEach(([name,price])=>seed.push({category,name,description:'',price,is_available:true,sort_order:order++})));
   const ins=await sb.from('menu_items').insert(seed);
-  if(ins.error){alert('Initial menu upload nahi hua: '+ins.error.message+' — database permissions check karni hongi.');return;}
+  if(ins.error){alert('Initial menu upload failed: '+ins.error.message+' — Please check the database permissions.');return;}
   const again=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');adminRows=again.data||[];
  }
  const [c,st]=await Promise.all([sb.from('coupons').select('id,code,description,discount_type,discount_value,min_bill,valid_until,active').order('created_at',{ascending:false}),sb.from('site_settings').select('key,value')]);
- if(c.error)alert('Coupons load error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
- if(st.error)alert('Settings load error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
+ if(c.error)alert('Coupon loading error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
+ if(st.error)alert('Settings loading error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
  document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review_url||'';
  document.getElementById('codGstEnabled').checked=String(settings.cod_gst_enabled??'true')!=='false';
- menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu aur offers ab online database se sync honge.';render();
+ menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu items and offers are now synced with the online database.';render();
 }
 async function saveSettings(){
  const vals={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review_url:document.getElementById('reviewInput').value.trim(),cod_gst_enabled:document.getElementById('codGstEnabled').checked?'true':'false'};
- for(const [key,value] of Object.entries(vals)){const {error}=await sb.from('site_settings').upsert({key,value},{onConflict:'key'});if(error){alert('Settings save error: '+error.message);return;}}
- settings={...settings,...vals};render();alert('Details online database mein save ho gaye.');
+ for(const [key,value] of Object.entries(vals)){const {error}=await sb.from('site_settings').upsert({key,value},{onConflict:'key'});if(error){alert('Settings saving error: '+error.message);return;}}
+ settings={...settings,...vals};render();alert('Details saved to the online database.');
 }
 function clearItemForm(){document.getElementById('nameInput').value='';document.getElementById('priceInput').value='';document.getElementById('editIndex').value='';}
 async function saveItem(){
- if(!currentUser){alert('Pehle admin login karein.');return;}
+ if(!currentUser){alert('Please log in as an admin first.');return;}
  const category=document.getElementById('catInput').value,name=document.getElementById('nameInput').value.trim(),price=Number(document.getElementById('priceInput').value),id=document.getElementById('editIndex').value;
- if(!name||!price){alert('Item name aur valid price enter karein.');return;}
+ if(!name||!price){alert('Enter an item name and a valid price.');return;}
  let q=id?sb.from('menu_items').update({category,name,price,is_available:true}).eq('id',id):sb.from('menu_items').insert({category,name,price,is_available:true,sort_order:adminRows.length});
- const {error}=await q;if(error){alert('Menu save error: '+error.message);return;}clearItemForm();await loadAdminData();alert('Menu online save ho gaya.');
+ const {error}=await q;if(error){alert('Menu save error: '+error.message);return;}clearItemForm();await loadAdminData();alert('Menu item saved online.');
 }
 function editItem(id){const r=adminRows.find(x=>x.id===id);if(!r)return;document.getElementById('catInput').value=r.category;document.getElementById('nameInput').value=r.name;document.getElementById('priceInput').value=r.price;document.getElementById('editIndex').value=id;document.getElementById('nameInput').scrollIntoView({behavior:'smooth',block:'center'});}
-async function deleteItem(id){if(!confirm('Is item ko delete karein?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error){alert('Delete error: '+error.message);return;}await loadAdminData();}
+async function deleteItem(id){if(!confirm('Are you sure you want to delete this item?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error){alert('Deletion error: '+error.message);return;}await loadAdminData();}
 
 /* FIXED COUPON SAVE: title field is now included */
 async function addCoupon(){
  const code=document.getElementById('couponCode').value.trim(),detail=document.getElementById('couponText').value.trim(),expiry=document.getElementById('couponExpiry').value,min=Number(document.getElementById('couponMin').value)||0;
- if(!code||!detail){alert('Coupon code aur offer details bharein.');return;}
+ if(!code||!detail){alert('Enter the coupon code and offer details.');return;}
  const description=min?detail+' (Minimum bill ₹'+min+')':detail;
  const {error}=await sb.from('coupons').insert({code,title:detail,description:detail,discount_type:'offer',discount_value:0,min_bill:min,valid_until:expiry||null,active:true});
  if(error){alert('Coupon save error: '+error.message);return;}
- ['couponCode','couponText','couponExpiry','couponMin'].forEach(id=>document.getElementById(id).value='');await loadAdminData();alert('Coupon online save ho gaya.');
+ ['couponCode','couponText','couponExpiry','couponMin'].forEach(id=>document.getElementById(id).value='');await loadAdminData();alert('Coupon saved online.');
 }
-async function deleteCoupon(id){if(!confirm('Coupon delete karein?'))return;const {error}=await sb.from('coupons').delete().eq('id',id);if(error){alert('Coupon delete error: '+error.message);return;}await loadAdminData();}
+async function deleteCoupon(id){if(!confirm('Are you sure you want to delete this coupon?'))return;const {error}=await sb.from('coupons').delete().eq('id',id);if(error){alert('Coupon deletion error: '+error.message);return;}await loadAdminData();}
 function renderAdmin(){
  let ml=document.getElementById('menuAdminList');if(ml)ml.innerHTML=adminRows.map(r=>`<div class="item"><span>${esc(r.category)} — ${esc(r.name)} — ₹${r.price}${r.is_available?'':' (Hidden)'}</span><span><button onclick="editItem('${r.id}')">Edit</button> <button onclick="deleteItem('${r.id}')">Delete</button></span></div>`).join('');
  let el=document.getElementById('adminLists');if(el)el.innerHTML=coupons.length?coupons.map(c=>`<div class="item"><span><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.minBill?' · Minimum bill ₹'+c.minBill:''}${c.expiry?' · Until '+esc(c.expiry):''}</span><button onclick="deleteCoupon('${c.id}')">Delete</button></div>`).join(''):'<p>No coupons added yet.</p>';
@@ -289,7 +289,7 @@ function removeCartItem(name){cart=cart.filter(x=>x.name!==name);renderCart();}
 function clearCart(){cart=[];renderCart();}
 function renderCart(){
  const box=document.getElementById('cartItems');
- if(!cart.length){box.innerHTML='<p>Abhi cart khaali hai. Menu se dishes add karein.</p>';}
+ if(!cart.length){box.innerHTML='<p>Your cart is empty. Add dishes from the menu.</p>';}
  else{box.innerHTML=cart.map(x=>`<div class="cart-line"><span><b>${esc(x.name)}</b><br><small>₹${x.price} each</small></span><span class="qty-controls"><button type="button" data-cart-action="minus" data-item-name="${esc(x.name)}">−</button><b>${x.qty}</b><button type="button" data-cart-action="plus" data-item-name="${esc(x.name)}" data-item-price="${x.price}">+</button></span><span class="line-price">₹${x.price*x.qty}</span><button class="cart-remove" type="button" data-cart-action="remove" data-item-name="${esc(x.name)}">Remove</button></div>`).join('');}
  document.getElementById('cartSubtotal').textContent='₹'+cartSubtotal();
  renderMenu();
@@ -313,14 +313,14 @@ function updateCheckoutFields(){
  if(type==='takeaway'){method.value='upi';method.disabled=true;}
  else{method.disabled=false;}
  document.getElementById('paymentHelp').textContent=type==='takeaway'
-  ?'Takeaway ke liye prepaid UPI payment zaroori hai. Payment admin verify karega.'
-  :(method.value==='cod'?'Delivery order ke liye Cash on Delivery available hai.':'UPI payment admin verify karega; UTR/reference bhar sakte hain.');
+  ?'Prepaid UPI payment is required for takeaway orders. The admin will verify the payment.'
+  :(method.value==='cod'?'Cash on Delivery is available for delivery orders.':'The admin will verify UPI payments. You can enter the UTR/reference number.');
  document.getElementById('upiQrPanel').classList.toggle('hidden',method.value!=='upi');
  document.getElementById('paymentReference').disabled=method.value!=='upi';
 }
 async function placeOrder(){
  const status=document.getElementById('checkoutStatus');
- if(!cart.length){status.textContent='Pehle menu se kam se kam ek item cart mein add karein.';return;}
+ if(!cart.length){status.textContent='Please add at least one item to your cart from the menu.';return;}
  const name=document.getElementById('customerName').value.trim();
  const phone=document.getElementById('customerPhone').value.trim();
  const type=document.getElementById('orderType').value;
@@ -328,13 +328,13 @@ async function placeOrder(){
  const method=document.getElementById('paymentMethod').value;
  const reference=document.getElementById('paymentReference').value.trim();
  const note=document.getElementById('customerNote').value.trim();
- if(!name||!/^[6-9]\d{9}$/.test(phone)){status.textContent='Customer name aur valid 10-digit Indian mobile number bharein.';return;}
- if(type==='delivery'&&!address){status.textContent='Delivery address zaroor bharein.';return;}
- if(type==='takeaway'&&method!=='upi'){status.textContent='Takeaway order prepaid hona zaroori hai.';return;}
- if(method==='upi'&&!reference){status.textContent='UPI payment karne ke baad UTR/reference number bharein. Agar abhi payment nahi kiya, pehle payment karke phir order place karein.';return;}
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){status.textContent='Enter your name and a valid 10-digit Indian mobile number.';return;}
+ if(type==='delivery'&&!address){status.textContent='Please enter your delivery address.';return;}
+ if(type==='takeaway'&&method!=='upi'){status.textContent='Takeaway orders must be prepaid.';return;}
+ if(method==='upi'&&!reference){status.textContent='After making the UPI payment, enter the UTR/reference number. If you have not paid yet, complete the payment before placing your order.';return;}
  const subtotal=cartSubtotal();
  const orderCode='AFC'+Date.now().toString().slice(-8);
- status.textContent='Order submit ho raha hai...';
+ status.textContent='Submitting your order...';
  const orderPayload={
   order_code:orderCode,customer_name:name,customer_phone:phone,
   delivery_address:type==='delivery'?address:null,order_type:type,
@@ -344,14 +344,14 @@ async function placeOrder(){
   status:'pending',preparation_minutes:null,admin_note:note||null
  };
  const {data:order,error}=await sb.from('orders').insert(orderPayload).select('id,order_code').single();
- if(error){status.textContent='Order save nahi hua: '+error.message;return;}
+ if(error){status.textContent='Your order could not be saved: '+error.message;return;}
  const itemRows=cart.map(x=>({order_id:order.id,item_name:x.name,quantity:x.qty,unit_price:x.price,line_total:x.price*x.qty}));
  const {error:itemError}=await sb.from('order_items').insert(itemRows);
  if(itemError){
-  status.textContent='Order number '+orderCode+' create hua, lekin items save nahi hue. AFC ko turant contact karein. Error: '+itemError.message;
+  status.textContent='Order number '+orderCode+' was created, but the items could not be saved. Please contact AFC immediately. Error: '+itemError.message;
   return;
  }
- status.textContent='Order request submit ho gayi! Order number: '+orderCode+'. Payment status: '+(method==='cod'?'COD — payment pending':'UPI — admin verification pending')+'. AFC team aapse contact karegi.';
+ status.textContent='Your order request has been submitted! Order number: '+orderCode+'. Payment status: '+(method==='cod'?'COD — payment pending':'UPI — awaiting admin verification')+'. The AFC team will contact you.';
  cart=[];renderCart();
  document.getElementById('customerNote').value='';
 }

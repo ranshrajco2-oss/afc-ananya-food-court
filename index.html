@@ -43,6 +43,9 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 <h3>Restaurant contact & Google review</h3>
 <label>Phone 1</label><input id="phone1"><label>Phone 2</label><input id="phone2"><label>Phone 3</label><input id="phone3">
 <label>Google review link</label><input id="reviewInput" placeholder="Paste Google review URL"><button class="btn" onclick="saveSettings()">Save details</button>
+<hr><h3>GST Settings</h3>
+<label style="display:flex;align-items:center;gap:10px"><input id="codGstEnabled" type="checkbox" checked style="width:auto"> COD orders par GST calculate karein (ON/OFF)</label>
+<p class="note">Online orders ke liye GST automatic rahega. COD ka OFF option sirf tab use karein jab applicable GST rules ke mutabik tax charge na karna ho.</p>
 <hr><h3>Add / edit menu item</h3><label>Category</label><select id="catInput"></select><label>Item name</label><input id="nameInput"><label>Price (₹)</label><input id="priceInput" type="number" min="1"><input id="editIndex" type="hidden"><button class="btn" onclick="saveItem()">Save menu item</button> <button class="btn outline" onclick="clearItemForm()">Clear</button>
 <h3>Manage menu items</h3><div id="menuAdminList"></div>
 <hr><h3>Create coupon / offer</h3><label>Coupon code</label><input id="couponCode"><label>Offer description</label><input id="couponText"><label>Valid until</label><input id="couponExpiry" type="date"><label>Minimum bill (₹), optional</label><input id="couponMin" type="number" min="0"><button class="btn" onclick="addCoupon()">Add coupon</button><h3>Manage coupons</h3><div id="adminLists"></div>
@@ -163,10 +166,11 @@ async function loadAdminData(){
  if(c.error)alert('Coupons load error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
  if(st.error)alert('Settings load error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
  document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review_url||'';
+ document.getElementById('codGstEnabled').checked=String(settings.cod_gst_enabled??'true')!=='false';
  menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu aur offers ab online database se sync honge.';render();
 }
 async function saveSettings(){
- const vals={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review_url:document.getElementById('reviewInput').value.trim()};
+ const vals={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review_url:document.getElementById('reviewInput').value.trim(),cod_gst_enabled:document.getElementById('codGstEnabled').checked?'true':'false'};
  for(const [key,value] of Object.entries(vals)){const {error}=await sb.from('site_settings').upsert({key,value},{onConflict:'key'});if(error){alert('Settings save error: '+error.message);return;}}
  settings={...settings,...vals};render();alert('Details online database mein save ho gaye.');
 }

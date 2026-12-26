@@ -381,17 +381,19 @@ async function placeOrder(){
  const subtotal=cartSubtotal();
  const orderCode='AFC'+Date.now().toString().slice(-8);
  status.textContent='Submitting your order...';
+ // Generate the UUID in the browser so no SELECT permission is needed after INSERT.
+ const orderId=crypto.randomUUID();
  const orderPayload={
-  order_code:orderCode,customer_name:name,customer_phone:phone,
+  id:orderId,order_code:orderCode,customer_name:name,customer_phone:phone,
   delivery_address:type==='delivery'?address:null,order_type:type,
   delivery_distance_km:null,payment_method:method,payment_status:'pending',
   payment_reference:method==='upi'?reference:null,
   subtotal,discount:0,tax_amount:0,total:subtotal,coupon_code:null,
   status:'pending',preparation_minutes:null,admin_note:note||null
  };
- const {data:order,error}=await sb.from('orders').insert(orderPayload).select('id,order_code').single();
+ const {error}=await sb.from('orders').insert(orderPayload);
  if(error){status.textContent='Your order could not be saved: '+error.message;return;}
- const itemRows=cart.map(x=>({order_id:order.id,item_name:x.name,quantity:x.qty,unit_price:x.price,line_total:x.price*x.qty}));
+ const itemRows=cart.map(x=>({order_id:orderId,item_name:x.name,quantity:x.qty,unit_price:x.price,line_total:x.price*x.qty}));
  const {error:itemError}=await sb.from('order_items').insert(itemRows);
  if(itemError){
   status.textContent='Order number '+orderCode+' was created, but the items could not be saved. Please contact AFC immediately. Error: '+itemError.message;

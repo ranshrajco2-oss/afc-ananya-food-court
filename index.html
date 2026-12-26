@@ -116,6 +116,7 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 <hr><h3>Add / edit menu item</h3><label>Category</label><select id="catInput"></select><label>Item name</label><input id="nameInput"><label>Price (₹)</label><input id="priceInput" type="number" min="1"><input id="editIndex" type="hidden"><button class="btn" onclick="saveItem()">Save menu item</button> <button class="btn outline" onclick="clearItemForm()">Clear</button>
 <h3>Manage menu items</h3><div id="menuAdminList"></div>
 <hr><h3>Create coupon / offer</h3><label>Coupon code</label><input id="couponCode"><label>Offer description</label><input id="couponText"><label>Valid until</label><input id="couponExpiry" type="date"><label>Minimum bill (₹), optional</label><input id="couponMin" type="number" min="0"><button class="btn" onclick="addCoupon()">Add coupon</button><h3>Manage coupons</h3><div id="adminLists"></div>
+<hr><h3>Customer Orders</h3><p class="note">View incoming orders, review customer details, and accept or reject each order.</p><button class="btn outline" type="button" onclick="loadAdminOrders()">Refresh Orders</button><div id="adminOrders"><p>Log in to view orders.</p></div>
 </div></div></section>
 <footer><b style="color:#f2d18b">AFC – ANANYA FOOD COURT</b><br>Food • Taste • Happiness<br><small>Patna, Bihar</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -240,8 +241,53 @@ async function loadAdminData(){
  if(st.error)alert('Settings loading error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
  document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review_url||'';
  document.getElementById('codGstEnabled').checked=String(settings.cod_gst_enabled??'true')!=='false';
- menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu items and offers are now synced with the online database.';render();
+ menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu items and offers are now synced with the online database.';render();await loadAdminOrders();
 }
+async function loadAdminOrders(){
+ const box=document.getElementById('adminOrders');
+ if(!box||!currentUser)return;
+ box.innerHTML='<p>Loading orders...</p>';
+ const {data:orders,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){box.innerHTML='<p class="note">Orders could not be loaded: '+esc(error.message)+'</p>';return;}
+ if(!orders||!orders.length){box.innerHTML='<p>No customer orders yet.</p>';return;}
+ const ids=orders.map(o=>o.id);
+ const {data:items,error:itemsError}=await sb.from('order_items').select('order_id,item_name,quantity,unit_price,line_total').in('order_id',ids);
+ if(itemsError){box.innerHTML='<p class="note">Order items could not be loaded: '+esc(itemsError.message)+'</p>';return;}
+ const byOrder={};(items||[]).forEach(it=>(byOrder[it.order_id]??=[]).push(it));
+ box.innerHTML=orders.map(o=>{
+  const lines=(byOrder[o.id]||[]).map(it=>`${esc(it.item_name)} × ${it.quantity} — ₹${Number(it.line_total).toFixed(0)}`).join('<br>')||'No item details';
+  const when=o.created_at?new Date(o.created_at).toLocaleString('en-IN'):'Time unavailable';
+  const address=o.delivery_address?`<br><b>Address:</b> ${esc(o.delivery_address)}`:'';
+  const ref=o.payment_reference?`<br><b>UPI reference:</b> ${esc(o.payment_reference)}`:'';
+  const note=o.admin_note?`<br><b>Customer note:</b> ${esc(o.admin_note)}`:'';
+  const prep=o.preparation_minutes?`<br><b>Preparation time:</b> ${o.preparation_minutes} minutes`:'';
+  const actions=o.status==='pending'?`<button class="btn" type="button" onclick="acceptOrder('${o.id}')">Accept Order</button> <button class="btn outline" type="button" onclick="rejectOrder('${o.id}')">Reject</button>`:
+   (o.status==='accepted'||o.status==='preparing'?`<button class="btn" type="button" onclick="setOrderStatus('${o.id}','ready')">Mark Ready</button>`:o.status==='ready'&&o.order_type==='delivery'?`<button class="btn" type="button" onclick="setOrderStatus('${o.id}','out_for_delivery')">Out for Delivery</button>`:o.status==='ready'||o.status==='out_for_delivery'?`<button class="btn" type="button" onclick="setOrderStatus('${o.id}','completed')">Complete Order</button>`:'');
+  return `<div class="item" style="display:block;margin:12px 0;padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(o.order_code||o.id)}</b><b>${esc(String(o.status||'pending').replaceAll('_',' ').toUpperCase())}</b></div><p><b>Customer:</b> ${esc(o.customer_name)}<br><b>Mobile:</b> <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a><br><b>Order type:</b> ${esc(o.order_type)}${address}<br><b>Payment:</b> ${esc(o.payment_method)} — ${esc(o.payment_status)}${ref}${note}<br><b>Placed:</b> ${esc(when)}</p><p><b>Items</b><br>${lines}</p><p><b>Total:</b> ₹${Number(o.total||0).toFixed(2)}${prep}</p>${actions}</div>`;
+ }).join('');
+}
+async function acceptOrder(id){
+ const raw=prompt('Enter preparation time in minutes (for example, 20 or 30):','30');
+ if(raw===null)return;
+ const minutes=Number(raw);
+ if(!Number.isInteger(minutes)||minutes<1||minutes>300){alert('Enter a whole number from 1 to 300.');return;}
+ const acceptedAt=new Date(),readyAt=new Date(acceptedAt.getTime()+minutes*60000);
+ const {error}=await sb.from('orders').update({status:'accepted',preparation_minutes:minutes,accepted_at:acceptedAt.toISOString(),estimated_ready_at:readyAt.toISOString()}).eq('id',id);
+ if(error){alert('Order could not be accepted: '+error.message);return;}
+ await loadAdminOrders();
+}
+async function rejectOrder(id){
+ if(!confirm('Are you sure you want to reject this order?'))return;
+ const {error}=await sb.from('orders').update({status:'rejected'}).eq('id',id);
+ if(error){alert('Order could not be rejected: '+error.message);return;}
+ await loadAdminOrders();
+}
+async function setOrderStatus(id,status){
+ const {error}=await sb.from('orders').update({status}).eq('id',id);
+ if(error){alert('Order status could not be updated: '+error.message);return;}
+ await loadAdminOrders();
+}
+
 async function saveSettings(){
  const vals={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review_url:document.getElementById('reviewInput').value.trim(),cod_gst_enabled:document.getElementById('codGstEnabled').checked?'true':'false'};
  for(const [key,value] of Object.entries(vals)){const {error}=await sb.from('site_settings').upsert({key,value},{onConflict:'key'});if(error){alert('Settings saving error: '+error.message);return;}}

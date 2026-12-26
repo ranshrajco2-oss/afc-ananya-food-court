@@ -168,7 +168,7 @@ async function loadPublic(){
 function render(){
  const cats=['All',...menu.map(x=>x[0])];
  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="pill ${c===active?'active':''}" onclick="active=${JSON.stringify(c)};render()">${esc(c)}</button>`).join('');
- document.getElementById('menuGrid').innerHTML=menu.filter(x=>active==='All'||x[0]===active).map(([cat,items])=>`<div class="category"><h3>${esc(cat)}</h3>${items.map(([n,p])=>`<div class="item"><span>${esc(n)}</span><span class="price">₹${p}</span><button class="menu-add" onclick="addToCart(${JSON.stringify(n)},${Number(p)})">Add +</button></div>`).join('')}</div>`).join('');
+ document.getElementById('menuGrid').innerHTML=menu.filter(x=>active==='All'||x[0]===active).map(([cat,items])=>`<div class="category"><h3>${esc(cat)}</h3>${items.map(([n,p])=>`<div class="item"><span>${esc(n)}</span><span class="price">₹${p}</span><button class="menu-add" type="button" data-add-name="${esc(n)}" data-add-price="${Number(p)}">Add +</button></div>`).join('')}</div>`).join('');
  const today=new Date().toISOString().slice(0,10), valid=coupons.filter(c=>!c.expiry||c.expiry>=today);
  document.getElementById('offersList').innerHTML=valid.length?valid.map(c=>`<p><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.minBill?' · Minimum bill ₹'+c.minBill:''}${c.expiry?' · Valid until '+esc(c.expiry):''}</p>`).join(''):'<p>Offers coming soon.</p>';
  const nums=[settings.phone1||'9508519573',settings.phone2||'9334063227',settings.phone3||'9229701866'];
@@ -275,6 +275,13 @@ function addToCart(name,price){
  renderCart();
  document.getElementById('cart').scrollIntoView({behavior:'smooth',block:'start'});
 }
+// Reliable delegated click handling for menu Add buttons
+ document.getElementById('menuGrid').addEventListener('click',function(event){
+  const button=event.target.closest('button[data-add-name]');
+  if(!button)return;
+  event.preventDefault();
+  addToCart(button.getAttribute('data-add-name'),Number(button.getAttribute('data-add-price')));
+ });
 function changeCartQty(name,delta){
  const item=cart.find(x=>x.name===name);if(!item)return;
  item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.name!==name);

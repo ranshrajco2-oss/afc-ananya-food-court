@@ -26,6 +26,10 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 .checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .menu-add{border:0;border-radius:20px;background:#70252b;color:white;padding:6px 11px;cursor:pointer;font:bold 12px Arial}.menu-qty{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.menu-qty button,.cart-remove{border:1px solid #d8c6a8;background:#fff8ea;color:#70252b;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:bold}.cart-remove{background:#fff0ed;border-color:#d9aaa2;color:#9a3027;font:12px Arial;padding:7px 9px}.cart-line{grid-template-columns:minmax(0,1fr) auto auto auto}.cart-line .line-price{white-space:nowrap}
 .cart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tracking-panel{background:#fffdf8;border:1px solid #eadcc4;border-radius:16px;padding:18px;margin:18px auto;max-width:900px}
+.tracking-result{margin-top:12px;padding:14px;border-radius:10px;background:#fff3d9;font:14px Arial;overflow-wrap:anywhere}
+.tracking-input-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+@media(max-width:600px){.tracking-input-row{grid-template-columns:1fr}}
 @media(max-width:700px){.checkout-grid{grid-template-columns:1fr}.cart-line{grid-template-columns:1fr auto}.cart-line .line-price{grid-column:1/-1}}
 .admin{max-width:900px;margin:25px auto;padding:20px;background:#fff;border:1px solid #e6d6bd;border-radius:14px}input,textarea,select{padding:10px;border:1px solid #cdbb9e;border-radius:8px;font:14px Arial;width:100%;margin:5px 0 12px}.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.note{font:13px Arial;color:#75645b;background:#fff3d9;padding:12px;border-radius:9px}
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-art{min-height:210px}.menu-grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.admin-row{grid-template-columns:1fr}}
@@ -41,7 +45,7 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">AFC <small>ANANYA FOOD COURT</small></div><nav><a href="#menu">MENU</a><a href="#offers">OFFERS</a><a href="#reviews">REVIEWS</a><a href="#visit">CONTACT</a><a href="#admin">ADMIN</a></nav></div></header>
+<header><div class="top"><div class="brand">AFC <small>ANANYA FOOD COURT</small></div><nav><a href="#menu">MENU</a><a href="#offers">OFFERS</a><a href="#cart">CART</a><a href="#track-order">TRACK ORDER</a><a href="#reviews">REVIEWS</a><a href="#visit">CONTACT</a><a href="#admin">ADMIN</a></nav></div></header>
 <div class="hero"><div><div class="kicker">WELCOME TO AFC • PATNA</div><h1>Good Food.<br>Great Moments.</h1><p>Great taste, quality food, and memorable moments with your loved ones — visit AFC.</p><a class="btn" href="#menu">Explore Menu</a> <a class="btn outline" href="#visit">Visit Us</a></div><div class="hero-art"><div><div class="kicker" style="color:#f2d18b">ANANYA FOOD COURT</div><h2 style="margin:5px 0">A taste worth sharing</h2><div>Indian • Chinese • Tandoor • Beverages</div></div></div></div>
 <section id="menu"><div class="section-head"><div class="kicker">FRESHLY PREPARED</div><h2>Our Menu</h2><p>Restaurant menu and listed prices (₹)</p></div><div class="pills" id="filters"></div><div class="menu-grid" id="menuGrid"></div></section>
 
@@ -90,6 +94,15 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
   <div class="note">After you place the order, the AFC team will verify the order details. Online payments will be marked as Paid only after admin verification.</div>
   <div class="cart-actions"><button class="btn" type="button" onclick="placeOrder()">Place Order</button></div>
   <p id="checkoutStatus" class="note" aria-live="polite"></p>
+ </div>
+</section>
+<section id="track-order">
+ <div class="section-head"><div class="kicker">ORDER UPDATES</div><h2>Track Your Order</h2><p>Use the private tracking code shown after placing your order.</p></div>
+ <div class="tracking-panel">
+  <label for="trackingTokenInput">Order tracking code</label>
+  <div class="tracking-input-row"><input id="trackingTokenInput" autocomplete="off" placeholder="Paste your tracking code"><button class="btn" type="button" onclick="trackOrder()">Track Order</button></div>
+  <p class="note">Your tracking code is private. Keep it safe and do not share it with anyone.</p>
+  <div id="trackingResult" class="tracking-result" aria-live="polite">Your latest order status will appear here.</div>
  </div>
 </section>
 <section id="offers"><div class="offer"><div class="kicker" style="color:#f2d18b">A LITTLE EXTRA HAPPINESS</div><h2>Special Offers & Coupons</h2><p>Current offers will be announced here. Visit AFC to redeem in person.</p><div id="offersList"></div></div></section>
@@ -351,6 +364,27 @@ function handleCartAction(event){
 }
 document.getElementById('menuGrid').addEventListener('click',handleCartAction);
 document.getElementById('cartItems').addEventListener('click',handleCartAction);
+async function trackOrder(){
+ const input=document.getElementById('trackingTokenInput');
+ const result=document.getElementById('trackingResult');
+ const token=(input.value||'').trim();
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)){
+  result.textContent='Enter the complete tracking code provided after placing your order.';return;
+ }
+ result.textContent='Checking your order status...';
+ const {data,error}=await sb.rpc('get_order_tracking',{p_tracking_token:token});
+ if(error){result.textContent='Tracking is temporarily unavailable: '+error.message;return;}
+ const order=Array.isArray(data)?data[0]:data;
+ if(!order){result.textContent='No order was found for this tracking code. Check the code and try again.';return;}
+ const statusText=String(order.status||'pending').replaceAll('_',' ').toUpperCase();
+ const prep=order.preparation_minutes?`<br><b>Preparation time:</b> ${Number(order.preparation_minutes)} minutes`:'';
+ const eta=order.estimated_ready_at?`<br><b>Estimated ready time:</b> ${new Date(order.estimated_ready_at).toLocaleString('en-IN')}`:'';
+ const placed=order.created_at?new Date(order.created_at).toLocaleString('en-IN'):'Not available';
+ result.innerHTML=`<b>Order:</b> ${esc(order.order_code||'AFC order')}<br><b>Status:</b> ${esc(statusText)}<br><b>Order type:</b> ${esc(order.order_type||'')}<br><b>Placed:</b> ${esc(placed)}${prep}${eta}`;
+}
+function loadSavedTracking(){
+ try{const token=localStorage.getItem('afc_tracking_token');if(token){document.getElementById('trackingTokenInput').value=token;trackOrder();}}catch(e){}
+}
 function updateCheckoutFields(){
  const type=document.getElementById('orderType').value;
  const method=document.getElementById('paymentMethod');
@@ -383,8 +417,9 @@ async function placeOrder(){
  status.textContent='Submitting your order...';
  // Generate the UUID in the browser so no SELECT permission is needed after INSERT.
  const orderId=crypto.randomUUID();
+ const trackingToken=crypto.randomUUID();
  const orderPayload={
-  id:orderId,order_code:orderCode,customer_name:name,customer_phone:phone,
+  id:orderId,tracking_token:trackingToken,order_code:orderCode,customer_name:name,customer_phone:phone,
   delivery_address:type==='delivery'?address:null,order_type:type,
   delivery_distance_km:null,payment_method:method,payment_status:'pending',
   payment_reference:method==='upi'?reference:null,
@@ -399,11 +434,16 @@ async function placeOrder(){
   status.textContent='Order number '+orderCode+' was created, but the items could not be saved. Please contact AFC immediately. Error: '+itemError.message;
   return;
  }
- status.textContent='Your order request has been submitted! Order number: '+orderCode+'. Payment status: '+(method==='cod'?'COD — payment pending':'UPI — awaiting admin verification')+'. The AFC team will contact you.';
+ localStorage.setItem('afc_tracking_token',trackingToken);
+ document.getElementById('trackingTokenInput').value=trackingToken;
+ document.getElementById('trackingResult').textContent='Order '+orderCode+' submitted. Loading the latest status...';
+ status.textContent='Your order request has been submitted! Order number: '+orderCode+'. Your private tracking code is shown in Track Your Order below. Payment status: '+(method==='cod'?'COD — payment pending':'UPI — awaiting admin verification')+'. The AFC team will contact you.';
  cart=[];renderCart();
+ document.getElementById('track-order').scrollIntoView({behavior:'smooth'});
+ await trackOrder();
  document.getElementById('customerNote').value='';
 }
 
-updateCheckoutFields();renderCart();loadPublic();
+updateCheckoutFields();renderCart();loadPublic();loadSavedTracking();
 
 </script></body></html>

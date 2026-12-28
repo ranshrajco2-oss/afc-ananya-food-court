@@ -364,6 +364,33 @@ function handleCartAction(event){
 }
 document.getElementById('menuGrid').addEventListener('click',handleCartAction);
 document.getElementById('cartItems').addEventListener('click',handleCartAction);
+let afcTrackingTimer=null;
+function renderTrackingOrder(order){
+ const result=document.getElementById('trackingResult');
+ const statusText=String(order.status||'pending').replaceAll('_',' ').toUpperCase();
+ const placed=order.created_at?new Date(order.created_at).toLocaleString('en-IN'):'Not available';
+ const etaDate=order.estimated_ready_at?new Date(order.estimated_ready_at):null;
+ const eta=etaDate&&!Number.isNaN(etaDate.getTime())?`<br><b>Estimated ready time:</b> ${esc(etaDate.toLocaleString('en-IN'))}`:'';
+ const accepted=['accepted','preparing','ready','out_for_delivery','completed'].includes(String(order.status||'').toLowerCase());
+ let countdown='';
+ if(accepted&&etaDate){
+  const remaining=Math.max(0,Math.floor((etaDate.getTime()-Date.now())/1000));
+  const mm=String(Math.floor(remaining/60)).padStart(2,'0');
+  const ss=String(remaining%60).padStart(2,'0');
+  countdown=`<br><b>Time remaining:</b> <span id="afcCountdown" style="font-size:20px;font-weight:bold;color:#70252b">${remaining>0?mm+':'+ss:'Preparation time completed'}</span>`;
+ }
+ const prep=order.preparation_minutes?`<br><b>Preparation time set:</b> ${Number(order.preparation_minutes)} minutes`:'';
+ result.innerHTML=`<b>Order:</b> ${esc(order.order_code||'AFC order')}<br><b>Status:</b> ${esc(statusText)}<br><b>Order type:</b> ${esc(order.order_type||'')}<br><b>Placed:</b> ${esc(placed)}${prep}${eta}${countdown}`;
+ if(afcTrackingTimer)clearInterval(afcTrackingTimer);
+ if(accepted&&etaDate){
+  afcTrackingTimer=setInterval(()=>{
+   const el=document.getElementById('afcCountdown');if(!el){clearInterval(afcTrackingTimer);return;}
+   const remaining=Math.max(0,Math.floor((etaDate.getTime()-Date.now())/1000));
+   if(remaining<=0){el.textContent='Preparation time completed';clearInterval(afcTrackingTimer);return;}
+   el.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+  },1000);
+ }
+}
 async function trackOrder(){
  const input=document.getElementById('trackingTokenInput');
  const result=document.getElementById('trackingResult');
@@ -376,11 +403,7 @@ async function trackOrder(){
  if(error){result.textContent='Tracking is temporarily unavailable: '+error.message;return;}
  const order=Array.isArray(data)?data[0]:data;
  if(!order){result.textContent='No order was found for this tracking code. Check the code and try again.';return;}
- const statusText=String(order.status||'pending').replaceAll('_',' ').toUpperCase();
- const prep=order.preparation_minutes?`<br><b>Preparation time:</b> ${Number(order.preparation_minutes)} minutes`:'';
- const eta=order.estimated_ready_at?`<br><b>Estimated ready time:</b> ${new Date(order.estimated_ready_at).toLocaleString('en-IN')}`:'';
- const placed=order.created_at?new Date(order.created_at).toLocaleString('en-IN'):'Not available';
- result.innerHTML=`<b>Order:</b> ${esc(order.order_code||'AFC order')}<br><b>Status:</b> ${esc(statusText)}<br><b>Order type:</b> ${esc(order.order_type||'')}<br><b>Placed:</b> ${esc(placed)}${prep}${eta}`;
+ renderTrackingOrder(order);
 }
 function loadSavedTracking(){
  try{const token=localStorage.getItem('afc_tracking_token');if(token){document.getElementById('trackingTokenInput').value=token;trackOrder();}}catch(e){}

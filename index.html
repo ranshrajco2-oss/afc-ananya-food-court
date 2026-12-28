@@ -371,9 +371,10 @@ function renderTrackingOrder(order){
  const placed=order.created_at?new Date(order.created_at).toLocaleString('en-IN'):'Not available';
  const etaDate=order.estimated_ready_at?new Date(order.estimated_ready_at):null;
  const eta=etaDate&&!Number.isNaN(etaDate.getTime())?`<br><b>Estimated ready time:</b> ${esc(etaDate.toLocaleString('en-IN'))}`:'';
- const accepted=['accepted','preparing','ready','out_for_delivery','completed'].includes(String(order.status||'').toLowerCase());
+ const currentStatus=String(order.status||'pending').toLowerCase();
+ const timerActive=['accepted','preparing'].includes(currentStatus);
  let countdown='';
- if(accepted&&etaDate){
+ if(timerActive&&etaDate){
   const remaining=Math.max(0,Math.floor((etaDate.getTime()-Date.now())/1000));
   const mm=String(Math.floor(remaining/60)).padStart(2,'0');
   const ss=String(remaining%60).padStart(2,'0');
@@ -382,7 +383,7 @@ function renderTrackingOrder(order){
  const prep=order.preparation_minutes?`<br><b>Preparation time set:</b> ${Number(order.preparation_minutes)} minutes`:'';
  result.innerHTML=`<b>Order:</b> ${esc(order.order_code||'AFC order')}<br><b>Status:</b> ${esc(statusText)}<br><b>Order type:</b> ${esc(order.order_type||'')}<br><b>Placed:</b> ${esc(placed)}${prep}${eta}${countdown}`;
  if(afcTrackingTimer)clearInterval(afcTrackingTimer);
- if(accepted&&etaDate){
+ if(timerActive&&etaDate){
   afcTrackingTimer=setInterval(()=>{
    const el=document.getElementById('afcCountdown');if(!el){clearInterval(afcTrackingTimer);return;}
    const remaining=Math.max(0,Math.floor((etaDate.getTime()-Date.now())/1000));

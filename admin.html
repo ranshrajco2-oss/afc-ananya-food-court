@@ -1,0 +1,414 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AFC Private Admin</title><style>
+:root{--wine:#70252b;--wine2:#4e171c;--gold:#c69a4b;--cream:#fff8ea;--ink:#332522;--muted:#786963}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{background:var(--wine);color:#fff4dc;padding:18px 5vw;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #3215}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1200px;margin:auto}.brand{font-size:27px;font-weight:bold;letter-spacing:2px;color:#f2d18b}.brand small{display:block;font-size:11px;letter-spacing:3px;color:#fff0d0}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff4dc;text-decoration:none;font:600 13px Arial}
+.hero{max-width:1200px;margin:auto;padding:58px 5vw 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
+.kicker{color:#a9782f;font:bold 12px Arial;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;color:var(--wine);margin:12px 0}.hero p{font-size:18px;color:#66534b}.hero-art{min-height:330px;border-radius:24px;background:linear-gradient(135deg,#4b171cdd,#7a2c25aa),url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c') center/cover;display:flex;align-items:end;padding:25px;color:white;box-shadow:0 15px 35px #532a2530}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--wine);color:white;padding:12px 20px;text-decoration:none;font:bold 14px Arial;cursor:pointer}.btn.gold{background:var(--gold);color:#321b16}.btn.outline{background:transparent;border:1px solid var(--wine);color:var(--wine)}
+section{max-width:1200px;margin:0 auto;padding:34px 5vw}.section-head{text-align:center;margin-bottom:24px}.section-head h2{font-size:34px;color:var(--wine);margin:4px}.section-head p{color:var(--muted);margin:0}
+.pills{display:flex;gap:9px;overflow:auto;padding:8px 0 18px}.pill{white-space:nowrap;border:1px solid #d8c6a8;background:#fffdf7;color:var(--wine);padding:9px 14px;border-radius:30px;cursor:pointer}.pill.active{background:var(--wine);color:white}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.category{background:#fffdf8;border:1px solid #eadcc4;border-radius:15px;padding:17px;box-shadow:0 5px 18px #4b26100a}.category h3{color:var(--wine);margin:0 0 12px;border-bottom:1px solid #eadcc4;padding-bottom:9px}.item{display:flex;justify-content:space-between;gap:15px;padding:7px 0;border-bottom:1px dashed #eee3d2;font:14px Arial}.item:last-child{border:0}.price{font-weight:bold;color:#875d27;white-space:nowrap}
+.offer{background:var(--wine);color:#fff5df;border-radius:18px;padding:28px;text-align:center}.offer h2{color:#f2d18b;margin:0}.offer p{margin:8px}.review{background:#f1e3c8;border-radius:16px;padding:24px;text-align:center}.contact{background:#f0e2c6;border-radius:18px;padding:24px}.contact a{color:var(--wine)}
+footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
+
+.cart-panel{background:#fffdf8;border:1px solid #eadcc4;border-radius:16px;padding:18px;margin:18px auto;max-width:900px}
+.cart-line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed #eadcc4;font:14px Arial}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-controls button{border:1px solid #d8c6a8;background:#fff8ea;border-radius:7px;padding:5px 10px;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;font-weight:bold;padding-top:12px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-add{border:0;border-radius:20px;background:#70252b;color:white;padding:6px 11px;cursor:pointer;font:bold 12px Arial}.menu-qty{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.menu-qty button,.cart-remove{border:1px solid #d8c6a8;background:#fff8ea;color:#70252b;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:bold}.cart-remove{background:#fff0ed;border-color:#d9aaa2;color:#9a3027;font:12px Arial;padding:7px 9px}.cart-line{grid-template-columns:minmax(0,1fr) auto auto auto}.cart-line .line-price{white-space:nowrap}
+.cart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tracking-panel{background:#fffdf8;border:1px solid #eadcc4;border-radius:16px;padding:18px;margin:18px auto;max-width:900px}
+.tracking-result{margin-top:12px;padding:14px;border-radius:10px;background:#fff3d9;font:14px Arial;overflow-wrap:anywhere}
+.tracking-input-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+@media(max-width:600px){.tracking-input-row{grid-template-columns:1fr}}
+@media(max-width:700px){.checkout-grid{grid-template-columns:1fr}.cart-line{grid-template-columns:1fr auto}.cart-line .line-price{grid-column:1/-1}}
+.admin{max-width:900px;margin:25px auto;padding:20px;background:#fff;border:1px solid #e6d6bd;border-radius:14px}input,textarea,select{padding:10px;border:1px solid #cdbb9e;border-radius:8px;font:14px Arial;width:100%;margin:5px 0 12px}.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.note{font:13px Arial;color:#75645b;background:#fff3d9;padding:12px;border-radius:9px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-art{min-height:210px}.menu-grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.admin-row{grid-template-columns:1fr}}
+
+.upi-qr-panel{margin:14px 0;padding:14px;border:1px solid #eadcc4;border-radius:14px;background:#fffaf0}
+.upi-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.upi-qr-card{background:#fff;border:1px solid #eadcc4;border-radius:12px;padding:12px;text-align:center}
+.upi-qr-card img{display:block;width:100%;max-width:270px;height:auto;max-height:360px;object-fit:contain;margin:8px auto;border-radius:8px}
+.upi-qr-card h4{margin:4px 0;color:#70252b}
+.upi-qr-card p{font-size:12px;color:#66584a;overflow-wrap:anywhere;margin:5px 0}
+@media(max-width:600px){.upi-qr-grid{grid-template-columns:1fr}.upi-qr-card img{max-width:240px;max-height:330px}}
+
+
+.afc-timeline{display:flex;gap:5px;align-items:flex-start;overflow-x:auto;padding:22px 2px 12px}.afc-step{position:relative;flex:1;min-width:105px;text-align:center;color:#81756e;font:12px Arial}.afc-step:not(:last-child):after{content:"";position:absolute;height:3px;background:#e7d9c4;top:13px;left:calc(50% + 17px);width:calc(100% - 34px)}.afc-step.done:not(:last-child):after{background:#218653}.afc-dot{display:block;position:relative;z-index:1;width:28px;height:28px;line-height:28px;border-radius:50%;margin:0 auto 8px;background:#e8dfd1;color:#6e6259;font-weight:bold}.afc-step.done .afc-dot{background:#218653;color:white}.afc-step.current b{color:#70252b}.afc-step b,.afc-step small{display:block}.afc-step small{font-size:10px;margin-top:5px;line-height:1.3}.afc-countdown{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#fff0d1;border-radius:12px;margin:12px 0}.afc-countdown strong{font:700 25px Arial;color:#70252b}.afc-track-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.afc-track-head h3{margin:2px 0;color:#70252b}.afc-status-pill{padding:7px 12px;border-radius:20px;background:#f3e5ca;color:#70252b;font:bold 12px Arial}.afc-terminal{padding:18px;border-radius:12px;background:#f8e8e5;color:#8b2828;font:bold 18px Arial;margin:15px 0}.afc-track-meta{font-size:12px;color:#66584a}
+</style></head><body><header><div class="top"><div class="brand">AFC <small>PRIVATE ADMIN</small></div><nav><a href="#dashboard">DASHBOARD</a><a href="#orders">ORDERS</a><a href="#menu-admin">MENU</a><a href="#coupons-admin">OFFERS</a><a href="#settings-admin">SETTINGS</a></nav></div></header>
+<div id="dashboard" class="section-head"><div class="kicker">OWNER AREA</div><h2>AFC Admin Dashboard</h2><p>Private restaurant management</p></div><section id="admin"><div class="section-head"><div class="kicker">OWNER AREA</div><h2>Admin Panel</h2><p>Manage menu items, prices, coupons, and contact details.</p></div><div class="admin">
+<div class="note"><b>Secure owner login:</b> Sign in using your Supabase account email and password. Changes will be saved to the online database.</div>
+<label>Admin email</label><input id="adminEmail" type="email" placeholder="Your Supabase login email"><label>Admin password</label><input id="adminPass" type="password" placeholder="Supabase account password"><button class="btn" onclick="login()">Login</button> <button class="btn outline" onclick="logout()">Logout</button><p id="authStatus" class="note">Log in to manage the online menu.</p>
+<button class="btn outline" type="button" onclick="sendPasswordReset()">Forgot Password?</button>
+<div id="resetPasswordBox" class="hidden" style="margin-top:16px;padding:16px;background:#fff8ea;border:1px solid #eadcc4;border-radius:10px">
+  <h3>Set a new password</h3>
+  <label>New password</label><input id="newAdminPass" type="password" autocomplete="new-password" placeholder="Enter new password">
+  <label>Confirm new password</label><input id="confirmAdminPass" type="password" autocomplete="new-password" placeholder="Enter password again">
+  <button class="btn" type="button" onclick="saveNewPassword()">Update password</button>
+  <p id="resetStatus" class="note">After opening the email link, set your new password here.</p>
+</div>
+<div id="adminArea" class="hidden">
+<h3>Restaurant contact & Google review</h3>
+<h3 id="settings-admin">Restaurant Settings</h3><label>Phone 1</label><input id="phone1"><label>Phone 2</label><input id="phone2"><label>Phone 3</label><input id="phone3">
+<label>Google review link</label><input id="reviewInput" placeholder="Paste Google review URL"><button class="btn" onclick="saveSettings()">Save Details</button>
+<hr><h3>GST Settings</h3>
+<label style="display:flex;align-items:center;gap:10px"><input id="codGstEnabled" type="checkbox" checked style="width:auto"> Calculate GST on COD orders (ON/OFF)</label>
+<p class="note">GST settings for online orders will remain automatic. Turn this OFF for COD only when applicable GST rules confirm that tax is not chargeable.</p>
+<hr><h3 id="menu-admin">Add / edit menu item</h3><label>Category</label><select id="catInput"></select><label>Item name</label><input id="nameInput"><label>Price (₹)</label><input id="priceInput" type="number" min="1"><input id="editIndex" type="hidden"><button class="btn" onclick="saveItem()">Save menu item</button> <button class="btn outline" onclick="clearItemForm()">Clear</button>
+<h3>Manage menu items</h3><div id="menuAdminList"></div>
+<hr><h3 id="coupons-admin">Create coupon / offer</h3><label>Coupon code</label><input id="couponCode"><label>Offer description</label><input id="couponText"><label>Valid until</label><input id="couponExpiry" type="date"><label>Minimum bill (₹), optional</label><input id="couponMin" type="number" min="0"><button class="btn" onclick="addCoupon()">Add coupon</button><h3>Manage coupons</h3><div id="adminLists"></div>
+<hr><h3 id="orders">Customer Orders</h3><p class="note">View incoming orders, review customer details, and accept or reject each order.</p><button class="btn outline" type="button" onclick="loadAdminOrders()">Refresh Orders</button><div id="adminOrders"><p>Log in to view orders.</p></div>
+</div></div></section>
+<div class="hidden" aria-hidden="true">
+<div id="filters"></div><div id="menuGrid"></div><div id="offersList"></div><span id="phoneText"></span><a id="reviewLink"></a>
+<div id="cartItems"></div><span id="cartSubtotal"></span><div id="trackingResult"></div><input id="trackingTokenInput">
+<input id="customerName"><input id="customerPhone"><input id="deliveryAddress"><input id="customerNote"><input id="paymentReference"><div id="deliveryAddressWrap"></div><div id="upiQrPanel"></div><div id="paymentHelp"></div><p id="checkoutStatus"></p>
+<select id="orderType"><option value="delivery">Delivery</option></select><select id="paymentMethod"><option value="cod">COD</option></select>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL = "https://gaawexodivpiziyzzrtd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_d33aC5LzaRaxEVIUqAdKZA_w32PYn1a";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const original = [
+["Veg Soup",[["Veg Kali Mirch Soup",110],["Veg Manchow Soup",130],["Veg Hot N Sour Soup",130],["Veg Lemon Coriander Soup",140],["Cream of Tomato",140],["Veg Sweet Corn",150]]],
+["Non-Veg Soup",[["Chicken Kali Mirch Soup",130],["Chicken Manchow Soup",150],["Chicken Sweet Corn",150],["Chicken Hot N Sour Soup",150],["Chicken Lemon Coriander Soup",160]]],
+["Starters (Veg)",[["Potato Chilly",160],["Veg Pakoda",160],["Paneer Pakora (8 Pc)",210],["Veg Manchurian Dry (8 Pc)",200],["Veg Manchurian Gravy (8 Pc)",220],["Cheese Corn Balls (8 Pc)",240],["Veg Spring Roll (8 Pc)",240],["Baby Corn Chilly",230],["Honey Chilly Potato",220],["Mushroom Chilly Dry",250],["Mushroom Chilly Gravy",270],["Paneer 65 (8 Pc)",250],["Paneer Chilly Dry",240],["Paneer Chilly Gravy",260],["Paneer Manchurian Dry (8 Pc)",260],["Paneer Manchurian Gravy (8 Pc)",280],["Schezwan Chilli Babycorn",250],["Baby Corn Honey Chilly",250],["Baby Corn Mushroom Chilly",290]]],
+["Starters (Non-Veg)",[["Chicken Pakoda (8 Pc)",210],["Chicken Spring Roll (8 Pc)",220],["Chicken Manchurian (8 Pc)",280],["Fry Chicken Lal Kabab (8 Pc)",260],["Chilli Chicken Dry (8 Pc)",250],["Chilli Chicken Gravy (8 Pc)",270],["Schezwan Chilli Chicken (8 Pc)",260],["Chicken 65 (8 Pc)",260],["Leg Crispy (4 Pc)",280],["Lemon Chicken (8 Pc)",260],["Cripsy Curcure Lollipop (6 Pc)",290],["Chicken Lollypop (6 Pc)",320]]],
+["Noodles & Fry Rice (Veg)",[["Veg Hakka Noodle",150],["Veg Fry Rice",160],["Veg Schezwan Noodles",170],["Veg Singapore Noodles",180],["Veg Manchurian Fry Rice",220],["Veg Singapore Rice",240],["Schezwan Fried Rice",240],["Veg Triple Rice with Gravy",280]]],
+["Noodles & Fry Rice (Non-Veg)",[["Egg Fry Rice",210],["Chicken Fry Rice",240],["Chicken Schezwan Fried Rice",250],["Chicken Schezwan Noodle",240],["Chicken Hakka Noodle",240],["Chicken Singapore Noodles",250],["Chicken Triple Rice with Gravy",390]]],
+["Main Course (Veg)",[["Dal Fry",160],["Dal Tadka",180],["Dal Makhani",250],["Mix Veg.",240],["Paneer Handi",260],["Paneer Butter Masala",280],["Paneer Kadhai",280],["Paneer Masala",280],["Paneer Mutter Masala",300],["Paneer Do Pyaza",280],["Paneer Tikka Masala",320],["Palak Paneer",300],["Shahi Paneer",320],["Paneer Lababdar",320],["Paneer Pashanda (6 Pc)",399],["Mushroom Masala",280],["Mushroom Kadhai",280],["Mushroom Do Pyaza",280],["Mushroom Mutter Masala",320],["Mushroom + Baby Corn Masala",320],["Mushroom Butter Masala",340]]],
+["Main Course (Non-Veg)",[["Boil Egg (2 Pc)",60],["Egg Bhunji (2 Pc)",80],["Egg Omlet (2 Pc)",80],["Egg Curry (2 Pc)",150],["Chicken Masala (4 Pc)",260],["Chicken Curry (4 Pc)",260],["Chicken Butter Masala (4 Pc)",310],["Chicken Kadai (4 Pc)",290],["Chicken Handi (4 Pc)",290],["Chicken Rara (4 Pc)",330],["Chicken Hyderabadi Gravy (4 Pc)",300],["Chicken Do Pyaza (4 Pc)",320],["Chicken Tikka Masala (6 Pc)",350],["Chicken Dehati (8 Pc)",580],["Murg Mussalam (Full)",720]]],
+["Rice / Pulao / Biryani (Veg)",[["Plain Rice",90],["Jeera Rice",120],["Veg Pulao",150],["Navratan Pulao",180],["Kashmiri Pulao",180],["Veg Dum Biryani",220],["Veg Hydrabadi Biryani",240],["Paneer Hydrabadi Biryani (6 Pc)",250],["Mushroom Biryani",240],["Mushroom Dum Biryani",240],["Mushroom Hydrabadi Biryani",250],["Mushroom Tikka Biryani",260],["Veg Lucknow Biryani",250],["Paneer Tikka Biryani (4 Pc)",260],["Paneer Dum Biryani",230]]],
+["Biryani (Non-Veg)",[["Egg Biryani (2 Pc)",220],["Chicken Leg Biryani (2 Pc)",260],["Chicken Dum Biryani (4 Pc)",280],["Chicken Hydrabadi Biryani (4 Pc)",290],["Chicken Lucknow Biryani (4 Pc)",300],["Kolkata Biryani",290],["Chicken Tikka Biryani (4 Pc)",300]]],
+["Tandoor (Veg)",[["Tandoori Roti",20],["Butter Roti",30],["Missi Roti",40],["Naan Plain",40],["Naan Butter",50],["Garlic Roti",50],["Garlic Naan",60],["Lachha Paratha",60],["Cheese Naan",70],["Cheese Garlic Naan",80],["Aloo Paratha",100],["Paneer Paratha",120],["Stuffed Kulcha",120],["Paneer Tikka (6 Pc)",240],["Paneer Pudina Tikka (6 Pc)",260],["Paneer Lassoni Tikka (6 Pc)",280],["Paneer Malai Tikka (6 Pc)",280]]],
+["Tandoor (Non-Veg)",[["Chicken Pahari Kabab (6 Pc)",260],["Chicken Banjra Kabab (6 Pc)",260],["Chicken Seekh Kabab (6 Pc)",260],["Chicken Tikka (6 Pc)",290],["Chicken Reshmi Kabab (6 Pc)",340],["Chicken Malai Tikka (6 Pc)",320],["Chicken Tangdi Kabab (4 Pc)",320],["Chicken Tandoori Full (4 Pc)",540],["Non-Veg Platter (12 Pc)",599]]],
+["Salad",[["Rosti Pappad",25],["Onion Laccha Salad",50],["Masala Pappad",50],["Mix-Veg Raita",60],["Boondi Raita",80],["Green Salad",80]]],
+["Fries & Pasta",[["French Fries",120],["White Sauce Pasta",200],["Red Sauce Pasta",220]]],
+["Tea & Coffee",[["Tea",50],["Cold Drink",40],["Black Coffee",50],["Coffee",70],["Cold Coffee",120]]],
+["Shakes",[["Vanilla Shake",130],["Chocolate Shake",140],["Strawberry Shake",140],["Buttermilk Shake",150],["Oreo Shake",160],["Kit-Kat Shake",180]]],
+["Mocktails",[["Virgin Mojito",150],["Blue Lagoon",150],["Blue Lemonade",160],["Watermelon Lemonade",170],["Green Apple Majito",200]]],
+["Desserts",[["Hot Gulab Jamun",40],["Vanilla Ice Cream",55],["Butterscotch Ice Cream",60],["Chocolate Ice Cream",70],["Strawberry Ice Cream",60],["Black Currant Ice Cream",75]]]
+];
+let menu=original;
+let coupons=[];
+let settings={};
+let adminRows=[];
+let active='All';
+let currentUser=null;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function groupRows(rows){
+ const groups=[]; rows.filter(x=>x.is_available!==false).forEach(r=>{let g=groups.find(x=>x[0]===r.category);if(!g){g=[r.category,[]];groups.push(g)}g[1].push([r.name,Number(r.price)]);});return groups.length?groups:original;
+}
+function settingValue(v){return v&&typeof v==='object'&&'value' in v?v.value:v;}
+async function loadPublic(){
+ const [m,c,st]=await Promise.all([
+  sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').eq('is_available',true).order('sort_order'),
+  sb.from('coupons').select('id,code,description,discount_type,discount_value,min_bill,valid_until,active').eq('active',true),
+  sb.from('site_settings').select('key,value')
+ ]);
+ if(!m.error&&m.data?.length)menu=groupRows(m.data);
+ if(!c.error)coupons=(c.data||[]).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
+ if(!st.error){settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
+ render();
+}
+function render(){
+ const cats=['All',...menu.map(x=>x[0])];
+ document.getElementById('filters').innerHTML=cats.map(c=>`<button class="pill ${c===active?'active':''}" onclick="active=${JSON.stringify(c)};render()">${esc(c)}</button>`).join('');
+ renderMenu();
+ const today=new Date().toISOString().slice(0,10), valid=coupons.filter(c=>!c.expiry||c.expiry>=today);
+ document.getElementById('offersList').innerHTML=valid.length?valid.map(c=>`<p><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.minBill?' · Minimum bill ₹'+c.minBill:''}${c.expiry?' · Valid until '+esc(c.expiry):''}</p>`).join(''):'<p>Offers coming soon.</p>';
+ const nums=[settings.phone1||'9508519573',settings.phone2||'9334063227',settings.phone3||'9229701866'];
+ const phone=document.getElementById('phoneText');if(phone)phone.innerHTML=nums.map(n=>`<a href="tel:${esc(n)}">${esc(n)}</a>`).join('<br>');
+ if(settings.review_url)document.getElementById('reviewLink').href=settings.review_url;
+ const cat=document.getElementById('catInput');if(cat)cat.innerHTML=[...new Set([...original.map(x=>x[0]),...menu.map(x=>x[0])])].map(c=>`<option>${esc(c)}</option>`).join('');
+ renderAdmin();
+}
+
+function renderMenu(){
+ const grid=document.getElementById('menuGrid');
+ if(!grid)return;
+ grid.innerHTML=menu.filter(x=>active==='All'||x[0]===active).map(([cat,items])=>`<div class="category"><h3>${esc(cat)}</h3>${items.map(([n,p])=>{const found=cart.find(x=>x.name===n);const qty=found?found.qty:0;return `<div class="item"><span>${esc(n)}</span><span class="price">₹${p}</span>${qty?`<span class="menu-qty"><button type="button" data-cart-action="minus" data-item-name="${esc(n)}">−</button><b>${qty}</b><button type="button" data-cart-action="plus" data-item-name="${esc(n)}" data-item-price="${Number(p)}">+</button></span>`:`<button class="menu-add" type="button" data-cart-action="add" data-item-name="${esc(n)}" data-item-price="${Number(p)}">Add +</button>`}</div>`}).join('')}</div>`).join('');
+}
+async function sendPasswordReset(){
+  const email=document.getElementById('adminEmail').value.trim();
+  if(!email){alert('Enter your Supabase email in the Admin email field first.');return;}
+  const status=document.getElementById('authStatus');
+  status.textContent='Sending password reset email...';
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/admin.html'});
+  if(error){status.textContent='Password reset email could not be sent: '+error.message;return;}
+  status.textContent='Password reset email sent. Open the latest email in your inbox and click the Reset Password link.';
+}
+async function saveNewPassword(){
+  const password=document.getElementById('newAdminPass').value;
+  const confirmPassword=document.getElementById('confirmAdminPass').value;
+  const status=document.getElementById('resetStatus');
+  if(!password||password.length<6){status.textContent='Password must be at least 6 characters long.';return;}
+  if(password!==confirmPassword){status.textContent='The passwords do not match.';return;}
+  status.textContent='Updating password...';
+  const {data,error}=await sb.auth.updateUser({password});
+  if(error){status.textContent='Password could not be updated: '+error.message;return;}
+  status.textContent='Password updated successfully. Sign in to Admin using your new password.';
+  document.getElementById('adminPass').value='';
+  document.getElementById('newAdminPass').value='';
+  document.getElementById('confirmAdminPass').value='';
+  document.getElementById('resetPasswordBox').classList.add('hidden');
+}
+sb.auth.onAuthStateChange((event, session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+    const box=document.getElementById('resetPasswordBox');
+    if(box){box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth',block:'center'});}
+    const status=document.getElementById('resetStatus');
+    if(status)status.textContent='Reset link verified. Set your new password now.';
+  }
+});
+async function login(){
+ const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPass').value;
+ if(!email||!password){alert('Enter your email and password.');return;}
+ const status=document.getElementById('authStatus');status.textContent='Signing in...';
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){status.textContent='Login failed: '+error.message;return;}
+ currentUser=data.user;document.getElementById('adminArea').classList.remove('hidden');status.textContent='Login successful. Loading data from the online database...';
+ await loadAdminData();
+}
+async function logout(){await sb.auth.signOut();currentUser=null;document.getElementById('adminArea').classList.add('hidden');document.getElementById('authStatus').textContent='You are logged out.';}
+async function loadAdminData(){
+ const {data,error}=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');
+ if(error){alert('Menu loading error: '+error.message);return;}
+ adminRows=data||[];
+ if(!adminRows.length){
+  const seed=[];let order=0;original.forEach(([category,items])=>items.forEach(([name,price])=>seed.push({category,name,description:'',price,is_available:true,sort_order:order++})));
+  const ins=await sb.from('menu_items').insert(seed);
+  if(ins.error){alert('Initial menu upload failed: '+ins.error.message+' — Please check the database permissions.');return;}
+  const again=await sb.from('menu_items').select('id,category,name,description,price,is_available,sort_order').order('sort_order');adminRows=again.data||[];
+ }
+ const [c,st]=await Promise.all([sb.from('coupons').select('id,code,description,discount_type,discount_value,min_bill,valid_until,active').order('created_at',{ascending:false}),sb.from('site_settings').select('key,value')]);
+ if(c.error)alert('Coupon loading error: '+c.error.message);else coupons=(c.data||[]).filter(x=>x.active).map(x=>({id:x.id,code:x.code,detail:x.description||'',expiry:x.valid_until||'',minBill:Number(x.min_bill)||0}));
+ if(st.error)alert('Settings loading error: '+st.error.message);else{settings={};(st.data||[]).forEach(x=>settings[x.key]=settingValue(x.value));}
+ document.getElementById('phone1').value=settings.phone1||'9508519573';document.getElementById('phone2').value=settings.phone2||'9334063227';document.getElementById('phone3').value=settings.phone3||'9229701866';document.getElementById('reviewInput').value=settings.review_url||'';
+ document.getElementById('codGstEnabled').checked=String(settings.cod_gst_enabled??'true')!=='false';
+ menu=groupRows(adminRows);document.getElementById('authStatus').textContent='Connected. Menu items and offers are now synced with the online database.';render();await loadAdminOrders();
+}
+async function loadAdminOrders(){
+ const box=document.getElementById('adminOrders');
+ if(!box||!currentUser)return;
+ box.innerHTML='<p>Loading orders...</p>';
+ const {data:orders,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){box.innerHTML='<p class="note">Orders could not be loaded: '+esc(error.message)+'</p>';return;}
+ if(!orders||!orders.length){box.innerHTML='<p>No customer orders yet.</p>';return;}
+ const ids=orders.map(o=>o.id);
+ const {data:items,error:itemsError}=await sb.from('order_items').select('order_id,item_name,quantity,unit_price,line_total').in('order_id',ids);
+ if(itemsError){box.innerHTML='<p class="note">Order items could not be loaded: '+esc(itemsError.message)+'</p>';return;}
+ const byOrder={};(items||[]).forEach(it=>(byOrder[it.order_id]??=[]).push(it));
+ box.innerHTML=orders.map(o=>{
+  const lines=(byOrder[o.id]||[]).map(it=>`${esc(it.item_name)} × ${it.quantity} — ₹${Number(it.line_total).toFixed(0)}`).join('<br>')||'No item details';
+  const when=o.created_at?new Date(o.created_at).toLocaleString('en-IN'):'Time unavailable';
+  const address=o.delivery_address?`<br><b>Address:</b> ${esc(o.delivery_address)}`:'';
+  const ref=o.payment_reference?`<br><b>UPI reference:</b> ${esc(o.payment_reference)}`:'';
+  const note=o.admin_note?`<br><b>Customer note:</b> ${esc(o.admin_note)}`:'';
+  const prep=o.preparation_minutes?`<br><b>Preparation time:</b> ${o.preparation_minutes} minutes`:'';
+  const audit=[['Accepted',o.accepted_at],['Preparing',o.preparing_at],['Ready',o.ready_at],['Out for Delivery',o.out_for_delivery_at],['Completed',o.completed_at],['Rejected',o.rejected_at],['Cancelled',o.cancelled_at]].filter(x=>x[1]).map(x=>`<br><b>${x[0]}:</b> ${new Date(x[1]).toLocaleString('en-IN')}`).join('');
+  const actions=o.status==='pending'?`<button class="btn" type="button" onclick="acceptOrder('${o.id}')">Accept Order</button> <button class="btn outline" type="button" onclick="rejectOrder('${o.id}')">Reject</button>`:
+   (o.status==='accepted'||o.status==='preparing'?`<button class="btn" type="button" onclick="setOrderStatus('${o.id}','ready')">Mark Ready</button>`:o.status==='ready'&&o.order_type==='delivery'?`<button class="btn" type="button" onclick="setOrderStatus('${o.id}','out_for_delivery')">Out for Delivery</button>`:o.status==='ready'||o.status==='out_for_delivery'?`<button class="btn" type="button" onclick="setOrderStatus('${o.id}','completed')">Complete Order</button>`:'');
+  return `<div class="item" style="display:block;margin:12px 0;padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(o.order_code||o.id)}</b><b>${esc(String(o.status||'pending').replaceAll('_',' ').toUpperCase())}</b></div><p><b>Customer:</b> ${esc(o.customer_name)}<br><b>Mobile:</b> <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a><br><b>Order type:</b> ${esc(o.order_type)}${address}<br><b>Payment:</b> ${esc(o.payment_method)} — ${esc(o.payment_status)}${ref}${note}<br><b>Placed:</b> ${esc(when)}${audit}</p><p><b>Items</b><br>${lines}</p><p><b>Total:</b> ₹${Number(o.total||0).toFixed(2)}${prep}</p>${actions}</div>`;
+ }).join('');
+}
+async function acceptOrder(id){
+ const raw=prompt('Enter preparation time in minutes (for example, 20 or 30):','30');
+ if(raw===null)return;
+ const minutes=Number(raw);
+ if(!Number.isInteger(minutes)||minutes<1||minutes>300){alert('Enter a whole number from 1 to 300.');return;}
+ const acceptedAt=new Date(),readyAt=new Date(acceptedAt.getTime()+minutes*60000);
+ const {error}=await sb.from('orders').update({status:'preparing',preparation_minutes:minutes,accepted_at:acceptedAt.toISOString(),preparing_at:acceptedAt.toISOString(),estimated_ready_at:readyAt.toISOString()}).eq('id',id);
+ if(error){alert('Order could not be accepted: '+error.message);return;}
+ await loadAdminOrders();
+}
+async function rejectOrder(id){
+ if(!confirm('Are you sure you want to reject this order?'))return;
+ const {error}=await sb.from('orders').update({status:'rejected',rejected_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert('Order could not be rejected: '+error.message);return;}
+ await loadAdminOrders();
+}
+async function setOrderStatus(id,status){
+ const stamp=new Date().toISOString();
+ const patch={status};
+ if(status==='ready')patch.ready_at=stamp;
+ if(status==='out_for_delivery')patch.out_for_delivery_at=stamp;
+ if(status==='completed')patch.completed_at=stamp;
+ if(status==='cancelled')patch.cancelled_at=stamp;
+ const {error}=await sb.from('orders').update(patch).eq('id',id);
+ if(error){alert('Order status could not be updated: '+error.message);return;}
+ await loadAdminOrders();
+}
+
+async function saveSettings(){
+ const vals={phone1:document.getElementById('phone1').value.trim(),phone2:document.getElementById('phone2').value.trim(),phone3:document.getElementById('phone3').value.trim(),review_url:document.getElementById('reviewInput').value.trim(),cod_gst_enabled:document.getElementById('codGstEnabled').checked?'true':'false'};
+ for(const [key,value] of Object.entries(vals)){const {error}=await sb.from('site_settings').upsert({key,value},{onConflict:'key'});if(error){alert('Settings saving error: '+error.message);return;}}
+ settings={...settings,...vals};render();alert('Details saved to the online database.');
+}
+function clearItemForm(){document.getElementById('nameInput').value='';document.getElementById('priceInput').value='';document.getElementById('editIndex').value='';}
+async function saveItem(){
+ if(!currentUser){alert('Please log in as an admin first.');return;}
+ const category=document.getElementById('catInput').value,name=document.getElementById('nameInput').value.trim(),price=Number(document.getElementById('priceInput').value),id=document.getElementById('editIndex').value;
+ if(!name||!price){alert('Enter an item name and a valid price.');return;}
+ let q=id?sb.from('menu_items').update({category,name,price,is_available:true}).eq('id',id):sb.from('menu_items').insert({category,name,price,is_available:true,sort_order:adminRows.length});
+ const {error}=await q;if(error){alert('Menu save error: '+error.message);return;}clearItemForm();await loadAdminData();alert('Menu item saved online.');
+}
+function editItem(id){const r=adminRows.find(x=>x.id===id);if(!r)return;document.getElementById('catInput').value=r.category;document.getElementById('nameInput').value=r.name;document.getElementById('priceInput').value=r.price;document.getElementById('editIndex').value=id;document.getElementById('nameInput').scrollIntoView({behavior:'smooth',block:'center'});}
+async function deleteItem(id){if(!confirm('Are you sure you want to delete this item?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error){alert('Deletion error: '+error.message);return;}await loadAdminData();}
+
+/* FIXED COUPON SAVE: title field is now included */
+async function addCoupon(){
+ const code=document.getElementById('couponCode').value.trim(),detail=document.getElementById('couponText').value.trim(),expiry=document.getElementById('couponExpiry').value,min=Number(document.getElementById('couponMin').value)||0;
+ if(!code||!detail){alert('Enter the coupon code and offer details.');return;}
+ const description=min?detail+' (Minimum bill ₹'+min+')':detail;
+ const {error}=await sb.from('coupons').insert({code,title:detail,description:detail,discount_type:'offer',discount_value:0,min_bill:min,valid_until:expiry||null,active:true});
+ if(error){alert('Coupon save error: '+error.message);return;}
+ ['couponCode','couponText','couponExpiry','couponMin'].forEach(id=>document.getElementById(id).value='');await loadAdminData();alert('Coupon saved online.');
+}
+async function deleteCoupon(id){if(!confirm('Are you sure you want to delete this coupon?'))return;const {error}=await sb.from('coupons').delete().eq('id',id);if(error){alert('Coupon deletion error: '+error.message);return;}await loadAdminData();}
+function renderAdmin(){
+ let ml=document.getElementById('menuAdminList');if(ml)ml.innerHTML=adminRows.map(r=>`<div class="item"><span>${esc(r.category)} — ${esc(r.name)} — ₹${r.price}${r.is_available?'':' (Hidden)'}</span><span><button onclick="editItem('${r.id}')">Edit</button> <button onclick="deleteItem('${r.id}')">Delete</button></span></div>`).join('');
+ let el=document.getElementById('adminLists');if(el)el.innerHTML=coupons.length?coupons.map(c=>`<div class="item"><span><b>${esc(c.code)}</b> — ${esc(c.detail)}${c.minBill?' · Minimum bill ₹'+c.minBill:''}${c.expiry?' · Until '+esc(c.expiry):''}</span><button onclick="deleteCoupon('${c.id}')">Delete</button></div>`).join(''):'<p>No coupons added yet.</p>';
+}
+
+let cart = [];
+function cartSubtotal(){return cart.reduce((sum,item)=>sum+item.price*item.qty,0);}
+function addToCart(name,price){
+ const found=cart.find(x=>x.name===name);
+ if(found)found.qty++;else cart.push({name,price:Number(price),qty:1});
+ renderCart();
+}
+function changeCartQty(name,delta){
+ const item=cart.find(x=>x.name===name);if(!item)return;
+ item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.name!==name);
+ renderCart();
+}
+function removeCartItem(name){cart=cart.filter(x=>x.name!==name);renderCart();}
+function clearCart(){cart=[];renderCart();}
+function renderCart(){
+ const box=document.getElementById('cartItems');
+ if(!cart.length){box.innerHTML='<p>Your cart is empty. Add dishes from the menu.</p>';}
+ else{box.innerHTML=cart.map(x=>`<div class="cart-line"><span><b>${esc(x.name)}</b><br><small>₹${x.price} each</small></span><span class="qty-controls"><button type="button" data-cart-action="minus" data-item-name="${esc(x.name)}">−</button><b>${x.qty}</b><button type="button" data-cart-action="plus" data-item-name="${esc(x.name)}" data-item-price="${x.price}">+</button></span><span class="line-price">₹${x.price*x.qty}</span><button class="cart-remove" type="button" data-cart-action="remove" data-item-name="${esc(x.name)}">Remove</button></div>`).join('');}
+ document.getElementById('cartSubtotal').textContent='₹'+cartSubtotal();
+ renderMenu();
+}
+function handleCartAction(event){
+ const button=event.target.closest('button[data-cart-action]');if(!button)return;
+ event.preventDefault();
+ const action=button.getAttribute('data-cart-action'),name=button.getAttribute('data-item-name'),price=Number(button.getAttribute('data-item-price'));
+ if(action==='add')addToCart(name,price);
+ else if(action==='plus')changeCartQty(name,1);
+ else if(action==='minus')changeCartQty(name,-1);
+ else if(action==='remove')removeCartItem(name);
+}
+document.getElementById('menuGrid').addEventListener('click',handleCartAction);
+document.getElementById('cartItems').addEventListener('click',handleCartAction);
+let afcTrackingTimer=null, afcTrackingPoll=null;
+function afcTime(value){if(!value)return 'Waiting';const d=new Date(value);return Number.isNaN(d.getTime())?'Not available':d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});}
+function renderTrackingOrder(order){
+ const result=document.getElementById('trackingResult');
+ const currentStatus=String(order.status||'pending').toLowerCase();
+ const statusLabels={pending:'Order Placed',accepted:'Accepted',preparing:'Preparing',ready:'Ready',out_for_delivery:'Out for Delivery',completed:'Completed',rejected:'Rejected',cancelled:'Cancelled'};
+ const steps=[
+  ['Order Placed','created_at'],['Accepted','accepted_at'],['Preparing','preparing_at'],['Ready','ready_at'],
+  ...(String(order.order_type).toLowerCase()==='delivery'?[['Out for Delivery','out_for_delivery_at']]:[]),['Completed','completed_at']
+ ];
+ const terminal=['rejected','cancelled'].includes(currentStatus);
+ const orderIndex=steps.findIndex(x=>x[0].toLowerCase().replaceAll(' ','_')===currentStatus);
+ const activeIndex=currentStatus==='pending'?0:currentStatus==='accepted'?1:currentStatus==='preparing'?2:currentStatus==='out_for_delivery'?4:orderIndex;
+ const timeline=terminal?`<div class="afc-terminal">${statusLabels[currentStatus]}${currentStatus==='rejected'&&order.rejected_at?' · '+afcTime(order.rejected_at):currentStatus==='cancelled'&&order.cancelled_at?' · '+afcTime(order.cancelled_at):''}</div>`:
+ `<div class="afc-timeline">${steps.map((s,i)=>{const stamp=order[s[1]];const done=!!stamp||i<=activeIndex;return `<div class="afc-step ${done?'done':''} ${i===activeIndex?'current':''}"><span class="afc-dot">${done?'✓':i+1}</span><b>${s[0]}</b><small>${afcTime(stamp)}</small></div>`}).join('')}</div>`;
+ const timerActive=['accepted','preparing'].includes(currentStatus);
+ const etaDate=order.estimated_ready_at?new Date(order.estimated_ready_at):null;
+ let countdown='';
+ if(timerActive&&etaDate&&!Number.isNaN(etaDate.getTime())){const remaining=Math.max(0,Math.floor((etaDate.getTime()-Date.now())/1000));countdown=`<div class="afc-countdown"><span>Estimated preparation time remaining</span><strong id="afcCountdown">${remaining>0?String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):'00:00'}</strong></div>`;}
+ const completed=order.completed_at?`<p><b>Actual completion time:</b> ${afcTime(order.completed_at)}</p>`:'';
+ const ready=order.ready_at?`<p><b>Ready at:</b> ${afcTime(order.ready_at)}</p>`:'';
+ result.innerHTML=`<div class="afc-track-head"><div><small>ORDER ${esc(order.order_code||'AFC')}</small><h3>${statusLabels[currentStatus]||esc(currentStatus.toUpperCase())}</h3></div><span class="afc-status-pill">${esc(statusLabels[currentStatus]||currentStatus)}</span></div>${timeline}${countdown}${ready}${completed}<p class="afc-track-meta"><b>Order type:</b> ${esc(order.order_type||'')} · <b>Placed:</b> ${afcTime(order.created_at)}</p>`;
+ if(afcTrackingTimer)clearInterval(afcTrackingTimer);
+ if(timerActive&&etaDate&&!Number.isNaN(etaDate.getTime())){afcTrackingTimer=setInterval(()=>{const el=document.getElementById('afcCountdown');if(!el){clearInterval(afcTrackingTimer);return;}const remaining=Math.max(0,Math.floor((etaDate.getTime()-Date.now())/1000));el.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');if(remaining<=0)clearInterval(afcTrackingTimer);},1000);}
+}
+async function trackOrder(silent=false){
+ const input=document.getElementById('trackingTokenInput');
+ const result=document.getElementById('trackingResult');
+ const token=(input.value||'').trim();
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)){
+  result.textContent='Enter the complete tracking code provided after placing your order.';return;
+ }
+ if(!silent)result.textContent='Checking your order status...';
+ const {data,error}=await sb.rpc('get_order_tracking',{p_tracking_token:token});
+ if(error){result.textContent='Tracking is temporarily unavailable: '+error.message;return;}
+ const order=Array.isArray(data)?data[0]:data;
+ if(!order){result.textContent='No order was found for this tracking code. Check the code and try again.';return;}
+ renderTrackingOrder(order);
+ if(afcTrackingPoll)clearInterval(afcTrackingPoll);
+ afcTrackingPoll=setInterval(()=>trackOrder(true),10000);
+}
+function loadSavedTracking(){
+ try{const token=localStorage.getItem('afc_tracking_token');if(token){document.getElementById('trackingTokenInput').value=token;trackOrder();}}catch(e){}
+}
+function updateCheckoutFields(){
+ const type=document.getElementById('orderType').value;
+ const method=document.getElementById('paymentMethod');
+ const address=document.getElementById('deliveryAddressWrap');
+ address.classList.toggle('hidden',type==='takeaway');
+ if(type==='takeaway'){method.value='upi';method.disabled=true;}
+ else{method.disabled=false;}
+ document.getElementById('paymentHelp').textContent=type==='takeaway'
+  ?'Prepaid UPI payment is required for takeaway orders. The admin will verify the payment.'
+  :(method.value==='cod'?'Cash on Delivery is available for delivery orders.':'The admin will verify UPI payments. You can enter the UTR/reference number.');
+ document.getElementById('upiQrPanel').classList.toggle('hidden',method.value!=='upi');
+ document.getElementById('paymentReference').disabled=method.value!=='upi';
+}
+async function placeOrder(){
+ const status=document.getElementById('checkoutStatus');
+ if(!cart.length){status.textContent='Please add at least one item to your cart from the menu.';return;}
+ const name=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.trim();
+ const type=document.getElementById('orderType').value;
+ const address=document.getElementById('deliveryAddress').value.trim();
+ const method=document.getElementById('paymentMethod').value;
+ const reference=document.getElementById('paymentReference').value.trim();
+ const note=document.getElementById('customerNote').value.trim();
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){status.textContent='Enter your name and a valid 10-digit Indian mobile number.';return;}
+ if(type==='delivery'&&!address){status.textContent='Please enter your delivery address.';return;}
+ if(type==='takeaway'&&method!=='upi'){status.textContent='Takeaway orders must be prepaid.';return;}
+ if(method==='upi'&&!reference){status.textContent='After making the UPI payment, enter the UTR/reference number. If you have not paid yet, complete the payment before placing your order.';return;}
+ const subtotal=cartSubtotal();
+ const orderCode='AFC'+Date.now().toString().slice(-8);
+ status.textContent='Submitting your order...';
+ // Generate the UUID in the browser so no SELECT permission is needed after INSERT.
+ const orderId=crypto.randomUUID();
+ const trackingToken=crypto.randomUUID();
+ const orderPayload={
+  id:orderId,tracking_token:trackingToken,order_code:orderCode,customer_name:name,customer_phone:phone,
+  delivery_address:type==='delivery'?address:null,order_type:type,
+  delivery_distance_km:null,payment_method:method,payment_status:'pending',
+  payment_reference:method==='upi'?reference:null,
+  subtotal,discount:0,tax_amount:0,total:subtotal,coupon_code:null,
+  status:'pending',preparation_minutes:null,admin_note:note||null
+ };
+ const {error}=await sb.from('orders').insert(orderPayload);
+ if(error){status.textContent='Your order could not be saved: '+error.message;return;}
+ const itemRows=cart.map(x=>({order_id:orderId,item_name:x.name,quantity:x.qty,unit_price:x.price,line_total:x.price*x.qty}));
+ const {error:itemError}=await sb.from('order_items').insert(itemRows);
+ if(itemError){
+  status.textContent='Order number '+orderCode+' was created, but the items could not be saved. Please contact AFC immediately. Error: '+itemError.message;
+  return;
+ }
+ localStorage.setItem('afc_tracking_token',trackingToken);
+ document.getElementById('trackingTokenInput').value=trackingToken;
+ document.getElementById('trackingResult').textContent='Order '+orderCode+' submitted. Loading the latest status...';
+ status.textContent='Your order request has been submitted! Order number: '+orderCode+'. Your private tracking code is shown in Track Your Order below. Payment status: '+(method==='cod'?'COD — payment pending':'UPI — awaiting admin verification')+'. The AFC team will contact you.';
+ cart=[];renderCart();
+ document.getElementById('track-order').scrollIntoView({behavior:'smooth'});
+ await trackOrder();
+ document.getElementById('customerNote').value='';
+}
+
+updateCheckoutFields();renderCart();loadPublic();loadSavedTracking();
+
+</script></body></html>

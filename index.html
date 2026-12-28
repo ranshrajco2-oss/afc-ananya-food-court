@@ -43,10 +43,19 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 @media(max-width:600px){.upi-qr-grid{grid-template-columns:1fr}.upi-qr-card img{max-width:240px;max-height:330px}}
 
 </style>
+
+<style id="afc-page-routing">
+body[data-page] section{display:none!important}
+body[data-page] footer{display:none!important}
+body[data-page="home"] .hero{display:grid!important}
+body[data-page="menu"] #menu,body[data-page="offers"] #offers,body[data-page="cart"] #cart,body[data-page="track-order"] #track-order,body[data-page="reviews"] #reviews,body[data-page="visit"] #visit{display:block!important}
+body[data-page]:not([data-page="home"]) .hero{display:none!important}
+body[data-page="home"] footer{display:block!important}
+</style>
 </head>
-<body>
-<header><div class="top"><div class="brand">AFC <small>ANANYA FOOD COURT</small></div><nav><a href="#menu">MENU</a><a href="#offers">OFFERS</a><a href="#cart">CART</a><a href="#track-order">TRACK ORDER</a><a href="#reviews">REVIEWS</a><a href="#visit">CONTACT</a><a href="#admin">ADMIN</a></nav></div></header>
-<div class="hero"><div><div class="kicker">WELCOME TO AFC • PATNA</div><h1>Good Food.<br>Great Moments.</h1><p>Great taste, quality food, and memorable moments with your loved ones — visit AFC.</p><a class="btn" href="#menu">Explore Menu</a> <a class="btn outline" href="#visit">Visit Us</a></div><div class="hero-art"><div><div class="kicker" style="color:#f2d18b">ANANYA FOOD COURT</div><h2 style="margin:5px 0">A taste worth sharing</h2><div>Indian • Chinese • Tandoor • Beverages</div></div></div></div>
+<body data-page="home">
+<header><div class="top"><div class="brand">AFC <small>ANANYA FOOD COURT</small></div><nav><a href="menu.html">MENU</a><a href="offers.html">OFFERS</a><a href="cart.html">CART</a><a href="track-order.html">TRACK ORDER</a><a href="reviews.html">REVIEWS</a><a href="contact.html">CONTACT</a></nav></div></header>
+<div class="hero"><div><div class="kicker">WELCOME TO AFC • PATNA</div><h1>Good Food.<br>Great Moments.</h1><p>Great taste, quality food, and memorable moments with your loved ones — visit AFC.</p><a class="btn" href="menu.html">Explore Menu</a> <a class="btn outline" href="contact.html">Visit Us</a></div><div class="hero-art"><div><div class="kicker" style="color:#f2d18b">ANANYA FOOD COURT</div><h2 style="margin:5px 0">A taste worth sharing</h2><div>Indian • Chinese • Tandoor • Beverages</div></div></div></div>
 <section id="menu"><div class="section-head"><div class="kicker">FRESHLY PREPARED</div><h2>Our Menu</h2><p>Restaurant menu and listed prices (₹)</p></div><div class="pills" id="filters"></div><div class="menu-grid" id="menuGrid"></div></section>
 
 <section id="cart">
@@ -108,29 +117,7 @@ footer{text-align:center;background:var(--wine2);color:#f8e8c8;padding:25px}
 <section id="offers"><div class="offer"><div class="kicker" style="color:#f2d18b">A LITTLE EXTRA HAPPINESS</div><h2>Special Offers & Coupons</h2><p>Current offers will be announced here. Visit AFC to redeem in person.</p><div id="offersList"></div></div></section>
 <section id="reviews"><div class="section-head"><div class="kicker">YOUR WORDS MATTER</div><h2>Customer Reviews</h2><p>Share your experience on Google.</p></div><div class="review"><h3 style="color:#70252b;margin-top:0">Enjoyed your visit?</h3><p>We’d love to hear your feedback. Please share an honest Google review.</p><a class="btn" id="reviewLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Write a Google Review</a><p class="note">You can update the Google review URL in Admin Settings.</p></div></section>
 <section id="visit"><div class="section-head"><div class="kicker">COME SAY HELLO</div><h2>Visit AFC</h2></div><div class="contact"><h3 style="color:#70252b">AFC – Ananya Food Court</h3><p>Shiv Nagar More, Harnichak Road, Near CPS School, Anisabad, Patna, Bihar – 800002.</p><p><b>Contact numbers:</b><br><span id="phoneText"><a href="tel:9508519573">9508519573</a><br><a href="tel:9334063227">9334063227</a><br><a href="tel:9229701866">9229701866</a></span></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AFC+Ananya+Food+Court+Shiv+Nagar+More+Harnichak+Patna">Open Google Maps</a></div></section>
-<section id="admin"><div class="section-head"><div class="kicker">OWNER AREA</div><h2>Admin Panel</h2><p>Manage menu items, prices, coupons, and contact details.</p></div><div class="admin">
-<div class="note"><b>Secure owner login:</b> Sign in using your Supabase account email and password. Changes will be saved to the online database.</div>
-<label>Admin email</label><input id="adminEmail" type="email" placeholder="Your Supabase login email"><label>Admin password</label><input id="adminPass" type="password" placeholder="Supabase account password"><button class="btn" onclick="login()">Login</button> <button class="btn outline" onclick="logout()">Logout</button><p id="authStatus" class="note">Log in to manage the online menu.</p>
-<button class="btn outline" type="button" onclick="sendPasswordReset()">Forgot Password?</button>
-<div id="resetPasswordBox" class="hidden" style="margin-top:16px;padding:16px;background:#fff8ea;border:1px solid #eadcc4;border-radius:10px">
-  <h3>Set a new password</h3>
-  <label>New password</label><input id="newAdminPass" type="password" autocomplete="new-password" placeholder="Enter new password">
-  <label>Confirm new password</label><input id="confirmAdminPass" type="password" autocomplete="new-password" placeholder="Enter password again">
-  <button class="btn" type="button" onclick="saveNewPassword()">Update password</button>
-  <p id="resetStatus" class="note">After opening the email link, set your new password here.</p>
-</div>
-<div id="adminArea" class="hidden">
-<h3>Restaurant contact & Google review</h3>
-<label>Phone 1</label><input id="phone1"><label>Phone 2</label><input id="phone2"><label>Phone 3</label><input id="phone3">
-<label>Google review link</label><input id="reviewInput" placeholder="Paste Google review URL"><button class="btn" onclick="saveSettings()">Save Details</button>
-<hr><h3>GST Settings</h3>
-<label style="display:flex;align-items:center;gap:10px"><input id="codGstEnabled" type="checkbox" checked style="width:auto"> Calculate GST on COD orders (ON/OFF)</label>
-<p class="note">GST settings for online orders will remain automatic. Turn this OFF for COD only when applicable GST rules confirm that tax is not chargeable.</p>
-<hr><h3>Add / edit menu item</h3><label>Category</label><select id="catInput"></select><label>Item name</label><input id="nameInput"><label>Price (₹)</label><input id="priceInput" type="number" min="1"><input id="editIndex" type="hidden"><button class="btn" onclick="saveItem()">Save menu item</button> <button class="btn outline" onclick="clearItemForm()">Clear</button>
-<h3>Manage menu items</h3><div id="menuAdminList"></div>
-<hr><h3>Create coupon / offer</h3><label>Coupon code</label><input id="couponCode"><label>Offer description</label><input id="couponText"><label>Valid until</label><input id="couponExpiry" type="date"><label>Minimum bill (₹), optional</label><input id="couponMin" type="number" min="0"><button class="btn" onclick="addCoupon()">Add coupon</button><h3>Manage coupons</h3><div id="adminLists"></div>
-<hr><h3>Customer Orders</h3><p class="note">View incoming orders, review customer details, and accept or reject each order.</p><button class="btn outline" type="button" onclick="loadAdminOrders()">Refresh Orders</button><div id="adminOrders"><p>Log in to view orders.</p></div>
-</div></div></section>
+
 <footer><b style="color:#f2d18b">AFC – ANANYA FOOD COURT</b><br>Food • Taste • Happiness<br><small>Patna, Bihar</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>

@@ -201,3 +201,12 @@ body[data-afc-page="track-order.html"] .statusstep.done .dot{animation:afc-statu
 #homeOfferCards .home-offer-card{flex:0 0 clamp(260px,31vw,390px)!important;width:clamp(260px,31vw,390px)!important;box-sizing:border-box}
 @keyframes afc-coupon-left-to-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:700px){#homeOfferCards.home-offer-track{animation-duration:9s!important}#homeOfferCards .home-offer-card{flex-basis:270px!important;width:270px!important}}
+
+/* AFC coupon ticker: seamless full-width loop, moving left to right */
+#homeOfferTicker{overflow:hidden!important;position:relative!important}
+#homeOfferCards.home-offer-track{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;min-width:max-content!important;animation:afc-coupon-flow 12s linear infinite!important;transform:translateX(-50%)!important}
+#homeOfferCards .home-offer-card{flex:0 0 clamp(280px,34vw,410px)!important;width:clamp(280px,34vw,410px)!important}
+#homeOfferCards:hover{animation-play-state:paused!important}
+@keyframes afc-coupon-flow{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.map-dialog-head .map-current-location{margin-top:8px;width:max-content;max-width:100%;font-size:12px;padding:8px 11px}
+@media(max-width:560px){#homeOfferCards.home-offer-track{animation-duration:14s!important}.map-dialog-head .map-current-location{white-space:normal}}

@@ -1,0 +1,10 @@
+{
+  "name": "AFC Ananya Food Court",
+  "short_name": "AFC Food",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8ed",
+  "theme_color": "#762632",
+  "description": "Order fresh favourites from Ananya Food Court, Patna.",
+  "icons": [{"src":"afc-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

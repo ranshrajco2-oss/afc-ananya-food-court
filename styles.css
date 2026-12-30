@@ -274,3 +274,60 @@ body[data-afc-page="track-order.html"] .statusstep.done .dot{animation:afc-statu
   .home-promo{grid-template-columns:1fr 1fr!important;}
   .checkoutgrid{grid-template-columns:1fr!important;}
 }
+
+
+/* AFC MOBILE COMPACT OVERRIDE v2 — desktop-like density without horizontal overflow */
+@media (max-width: 700px){
+  body{font-size:13px!important;}
+  .topbar{position:sticky!important;top:0!important;z-index:100!important;}
+  .topinner{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand cart" "nav nav"!important;align-items:center!important;gap:4px 10px!important;padding:7px 12px!important;min-height:0!important;}
+  .brand{grid-area:brand!important;font-size:27px!important;line-height:1!important;letter-spacing:0!important;}
+  .brand small{display:block!important;font-size:8px!important;line-height:1.25!important;letter-spacing:1.3px!important;margin-top:3px!important;}
+  .cartpill{grid-area:cart!important;font-size:12px!important;padding:8px 12px!important;border-radius:10px!important;}
+  .nav{grid-area:nav!important;display:flex!important;justify-content:space-between!important;gap:8px!important;width:100%!important;overflow-x:auto!important;padding:5px 0 2px!important;margin:0!important;font-size:10px!important;line-height:1.2!important;}
+  .nav a{flex:0 0 auto!important;padding:3px 2px!important;}
+  .wrap{padding:12px 12px!important;}
+  .hero{min-height:205px!important;height:auto!important;padding:18px 15px!important;margin:10px 0 16px!important;border-radius:14px!important;background-position:center!important;}
+  .hero h1{font-size:clamp(24px,6vw,32px)!important;line-height:1.02!important;max-width:72%!important;margin:7px 0!important;}
+  .hero p{font-size:11px!important;line-height:1.35!important;max-width:72%!important;margin:7px 0 10px!important;}
+  .eyebrow{font-size:9px!important;letter-spacing:1.4px!important;}
+  .actions{gap:7px!important;flex-wrap:wrap!important;}
+  .actions a,.primary,.secondary{font-size:11px!important;padding:8px 11px!important;border-radius:9px!important;}
+  .sectionhead{margin:14px 0 8px!important;align-items:center!important;}
+  .sectionhead h2{font-size:20px!important;line-height:1.1!important;}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}
+  .tile{min-width:0!important;border-radius:13px!important;overflow:hidden!important;}
+  .tile img{height:clamp(105px,30vw,145px)!important;object-fit:cover!important;}
+  .tile h3,.tile b,.tile span{font-size:12px!important;line-height:1.2!important;}
+  .tilebody{padding:8px 9px!important;}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}
+  .product{min-width:0!important;border-radius:12px!important;overflow:hidden!important;}
+  .product img{height:clamp(105px,29vw,140px)!important;object-fit:cover!important;}
+  .productbody{padding:8px!important;}
+  .product h3{font-size:12px!important;line-height:1.2!important;min-height:29px!important;}
+  .product .price{font-size:13px!important;}
+  .product button{font-size:10px!important;padding:7px 8px!important;min-height:32px!important;}
+  .dish-showcase{padding:9px!important;margin:12px 0!important;}
+  .showcase-slide{min-height:165px!important;padding:10px 27px!important;}
+  .showcase-photo{height:105px!important;}
+  .home-offer-zone{margin:10px 0!important;padding:8px 0!important;}
+  .home-offer-zone h2,.home-offer-zone h3{font-size:15px!important;}
+  .menu-layout{gap:8px!important;}
+  .sidecats{gap:6px!important;padding:4px 0!important;}
+  .sidecats button{font-size:10px!important;padding:7px 9px!important;}
+  .toolbar{gap:7px!important;margin:8px 0!important;}
+  .toolbar input,.toolbar select{font-size:12px!important;padding:9px 10px!important;min-height:38px!important;}
+  .footer{padding:15px 12px!important;font-size:10px!important;}
+}
+@media (max-width: 390px){
+  .topinner{padding:6px 9px!important;gap:3px 7px!important;}
+  .brand{font-size:24px!important;}
+  .brand small{font-size:7px!important;letter-spacing:1px!important;}
+  .cartpill{font-size:11px!important;padding:7px 9px!important;}
+  .nav{font-size:9px!important;gap:5px!important;}
+  .wrap{padding-inline:9px!important;}
+  .hero{min-height:185px!important;padding:14px 12px!important;}
+  .hero h1{font-size:24px!important;}
+  .hero p{font-size:10px!important;}
+  .tile img,.product img{height:105px!important;}
+}
